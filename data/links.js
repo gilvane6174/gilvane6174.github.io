@@ -38,7 +38,7 @@ window.YY_LINKS = [
     group: "開発・制作",
     items: [
       { name: "GitHub", url: "https://github.com/gilvane6174" },
-      { name: "Tomoshibi Atlas", url: "https://gilvane6174.github.io/Tomoshibi-atlas/" }
+      { name: "ともしびアトラス", url: "https://gilvane6174.github.io/Tomoshibi-atlas/" }
     ]
   },
   {
@@ -51,7 +51,7 @@ window.YY_LINKS = [
   {
     group: "わいさぽ",
     items: [
-      { name: "わいさぽ（lit.link）", url: "https://lit.link/ysupport" },
+      { name: "わいさぽのご案内（note）", url: "https://note.com/yoshiokayutaka/n/nc51fdd4ce52d" },
       { name: "わいさぽブログ（アメブロ）", url: "https://ameblo.jp/yoshioka-y/" }
     ]
   },

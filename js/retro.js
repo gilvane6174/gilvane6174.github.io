@@ -52,7 +52,7 @@
 
 
   /* ---------- 0. 更新履歴・リンク集（data/news.js・data/links.js） ----------
-   * 有隆が編集するデータを表示する。安全のため：
+   * 管理人が data/ に書いたデータを表示する。安全のため：
    *  - 文字は textContent でのみ出す（HTMLとして解釈しない）
    *  - URL は https: のものだけ使う。それ以外は捨てる
    *  - 件数・文字数に上限を設け、型が違うものは無視する
@@ -83,7 +83,27 @@
       ul.appendChild(p);
       return;
     }
-    for (var i = 0; i < data.length && i < 50; i++) {
+    // data-limit="5" のように件数を指定できる（HOMEは5件、更新履歴ページは指定なし＝最大50件）
+    var limit = parseInt(ul.getAttribute("data-limit") || "50", 10);
+    if (!isFinite(limit) || limit < 1 || limit > 50) limit = 50;
+    // 表示する番号を決める。件数を絞るとき（HOME）は、演出つき（weird）の記事を必ず1件入れる
+    var order = [];
+    for (var k = 0; k < data.length && k < 50; k++) {
+      if (data[k] && typeof data[k] === "object" && str(data[k].title, 120)) order.push(k);
+    }
+    var pick = order.slice(0, limit);
+    if (limit < 50) {
+      var hasWeird = false;
+      for (var q = 0; q < pick.length; q++) if (data[pick[q]].weird === true) hasWeird = true;
+      if (!hasWeird) {
+        for (var r = limit; r < order.length; r++) {
+          if (data[order[r]].weird === true) { pick[pick.length - 1 < 0 ? 0 : pick.length - 1] = order[r]; break; }
+        }
+      }
+    }
+    var shown = 0;
+    for (var pi = 0; pi < pick.length; pi++) {
+      var i = pick[pi];
       var n = data[i];
       if (!n || typeof n !== "object") continue;
       var title = str(n.title, 120);
@@ -115,6 +135,7 @@
         li.appendChild(u);
       }
       ul.appendChild(li);
+      shown++;
     }
   }
 
@@ -296,13 +317,14 @@
   /* ---------- 4. なぜか更新された過去記事 ---------- */
   function weirdLog() {
     var items = document.querySelectorAll("[data-weird]");
+    // 怖がらせたり、乗っ取り・誤りと受け取られたりしない、軽いひとことだけにする
     var whispers = [
       "（追記：誰か見てる？）",
-      "（追記：この記事、書いた覚えがない）",
-      "（追記：。）",
       "（追記：キリ番を踏んだ人、ありがとう）",
-      "（追記：更新はしていません）",
-      ""
+      "（追記：管理人はたぶん寝ています）",
+      "（追記：カウンターがまた勝手に回っています）",
+      "（追記：この追記は毎日こっそり入れ替わります）",
+      "（追記：今日も工事中です）"
     ];
     for (var i = 0; i < items.length; i++) {
       var li = items[i];
@@ -316,6 +338,10 @@
       if (upd) {
         upd.textContent = "最終更新：" + P.y + "." + pad(P.m) + "." + pad(P.d) + " " + pad(P.h) + ":" + pad(P.min);
         upd.classList.add("is-weird");
+        var mark = document.createElement("span");
+        mark.className = "upd__mark";
+        mark.textContent = "※サイトの演出です（実際の更新ではありません）";
+        upd.appendChild(mark);
       }
       var w = whispers[Math.floor(rnd() * whispers.length)];
       if (body && w) {

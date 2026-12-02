@@ -2,10 +2,10 @@
    retro.css — 2000年代個人サイト風（HOME/ABOUT/NOVEL/隠し/エラー）
    ============================================ */
 body.retro {
-  background-color: #000;
+  background-color: var(--bg);
   background-image:
-    radial-gradient(#ffffff22 1px, transparent 1px),
-    radial-gradient(#ffffff11 1px, transparent 1px);
+    radial-gradient(var(--dot1) 1px, transparent 1px),
+    radial-gradient(var(--dot2) 1px, transparent 1px);
   background-size: 37px 37px, 23px 23px;
   background-position: 0 0, 11px 17px;
 }
@@ -28,8 +28,8 @@ body.retro {
   font-family: "Times New Roman", "MS PMincho", serif;
   font-size: clamp(26px, 7vw, 40px);
   letter-spacing: .08em;
-  color: #fff;
-  text-shadow: 2px 2px 0 #7b5cff, -1px -1px 0 #1f6fff;
+  color: var(--title);
+  text-shadow: var(--title-shadow);
 }
 .site-sub { margin: 4px 0 0; color: var(--dim); font-size: 13px; letter-spacing: .15em; }
 
@@ -54,9 +54,9 @@ body.retro {
 .menu a {
   display: inline-block; min-width: 96px; text-align: center;
   padding: 3px 10px;
-  background: linear-gradient(#2a2a36, #15151c);
-  border: 2px outset #555;
-  color: #fff; text-decoration: none; font-size: 13px;
+  background: var(--menu-bg);
+  border: 2px outset var(--menu-border);
+  color: var(--menu-text); text-decoration: none; font-size: 13px;
 }
 .menu a:active { border-style: inset; }
 .menu a[aria-current="page"] { color: var(--yellow); border-color: var(--yellow); }
@@ -70,8 +70,8 @@ body.retro {
 }
 .box__head {
   margin: 0;
-  background: linear-gradient(90deg, #1b1b5e, #000);
-  color: #fff;
+  background: var(--head-bg);
+  color: var(--head-text);
   font-size: 14px; font-weight: bold;
   padding: 3px 10px;
   border-bottom: 1px solid var(--line);
@@ -120,6 +120,7 @@ body.retro {
 .log time { color: var(--accent); font-family: "Courier New", monospace; margin-right: 6px; }
 .log .upd { display: block; font-size: 11px; color: var(--dim); }
 .log .upd.is-weird { color: var(--accent2); }
+.log .upd__mark { color: var(--dim); margin-left: 8px; }
 .log .body { display: block; color: var(--text); }
 .new {
   display: inline-block; background: var(--accent2); color: #fff;
@@ -131,7 +132,7 @@ body.retro {
 .works { list-style: none; margin: 0; padding: 0; }
 .works > li { padding: 12px 0; border-bottom: 1px dashed var(--line); }
 .works > li:last-child { border-bottom: 0; }
-.works h3 { margin: 0 0 4px; font-size: 16px; color: #fff; }
+.works h3 { margin: 0 0 4px; font-size: 16px; color: var(--strong); }
 .works h3::before { content: "▼ "; color: var(--accent2); font-size: 12px; }
 .works .catch { color: var(--yellow); font-size: 13px; margin: 0 0 4px; }
 .works .desc { font-size: 14px; margin: 0 0 6px; }
@@ -143,7 +144,7 @@ body.retro {
 .anthology summary { cursor: pointer; color: var(--accent); font-size: 14px; }
 .anthology__list { list-style: none; margin: 8px 0 0; padding: 0; }
 .anthology__list > li { padding: 8px 0; border-top: 1px dotted var(--line); }
-.anthology__list h4 { margin: 0 0 4px; font-size: 15px; color: #fff; }
+.anthology__list h4 { margin: 0 0 4px; font-size: 15px; color: var(--strong); }
 
 /* ---- リンク集 ---- */
 .linklist { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 12px; }
@@ -156,9 +157,9 @@ dl.skills dd { margin: 0 0 0 1em; }
 .construction {
   display: block; text-align: center; font-weight: bold; color: #000;
   padding: 4px;
-  background: repeating-linear-gradient(-45deg, var(--yellow) 0 14px, #000 14px 28px);
+  background: repeating-linear-gradient(-45deg, #ffe14a 0 14px, #000 14px 28px);
 }
-.construction span { background: var(--yellow); padding: 0 8px; }
+.construction span { background: #ffe14a; padding: 0 8px; }
 
 /* ---- フッター ---- */
 .site-foot {
@@ -170,15 +171,15 @@ dl.skills dd { margin: 0 0 0 1em; }
 .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 8px 0; }
 .badge {
   display: inline-block; font-family: "Courier New", monospace; font-size: 10px;
-  border: 1px solid #555; padding: 1px 4px; color: #bbb; background: #0d0d0d;
+  border: 1px solid var(--menu-border); padding: 1px 4px; color: var(--badge-text); background: var(--badge-bg);
 }
 .badge b { color: var(--accent); }
 
 /* 隠しリンク：背景と同化。ホバー/フォーカスでだけ見える */
 a.hidden-door, a.hidden-door:visited {
-  color: #000; text-decoration: none; cursor: default;
+  color: var(--bg); text-decoration: none; cursor: default;
 }
-a.hidden-door:hover, a.hidden-door:focus-visible { color: #1a1a1a; cursor: pointer; }
+a.hidden-door:hover, a.hidden-door:focus-visible { color: var(--line); cursor: pointer; }
 
 /* ---- 地下室（隠しページ） ---- */
 body.basement { background: #000; background-image: none; }
@@ -232,4 +233,13 @@ body.basement { background: #000; background-image: none; }
   .err-window { margin-top: 6vh; }
   .err-window__body { flex-direction: column; gap: 8px; }
   .err-window__icon { width: 32px; align-self: flex-start; }
+}
+
+/* ---- 更新履歴の「すべて見る」 ---- */
+.log-more { text-align: right; font-size: 13px; margin: 8px 0 0 !important; }
+.log-more a::before { content: "≫ "; }
+
+/* スマホでは右下のボタンが本文に重ならないよう、フッターの下に余白 */
+@media (max-width: 480px) {
+  .site-foot { padding-bottom: 64px; }
 }

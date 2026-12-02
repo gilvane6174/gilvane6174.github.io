@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-theme-float>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; manifest-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>ご依頼の方へ | Yoshioka Yutaka</title>
+<title>ご依頼の方へ｜SEO記事・Web制作のご依頼 | Yoshioka Yutaka</title>
 <link rel="canonical" href="https://gilvane6174.github.io/work.html">
 <meta name="description" content="吉岡有隆へのお仕事のご依頼について。Web記事・SEOコンテンツ制作、校正・リライト、アプリ企画・仕様整理、デザイン制作。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yoshioka Yutaka">
-<meta property="og:title" content="ご依頼の方へ | Yoshioka Yutaka">
+<meta property="og:title" content="ご依頼の方へ｜SEO記事・Web制作のご依頼 | Yoshioka Yutaka">
 <meta property="og:description" content="吉岡有隆へのお仕事のご依頼について。Web記事・SEOコンテンツ制作、校正・リライト、アプリ企画・仕様整理、デザイン制作。">
 <meta property="og:url" content="https://gilvane6174.github.io/work.html">
 <meta property="og:image" content="https://gilvane6174.github.io/ogp.png?v=2">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Yoshioka Yutaka｜吉岡有隆の個人サイト">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ご依頼の方へ | Yoshioka Yutaka">
+<meta name="twitter:title" content="ご依頼の方へ｜SEO記事・Web制作のご依頼 | Yoshioka Yutaka">
 <meta name="twitter:description" content="吉岡有隆へのお仕事のご依頼について。Web記事・SEOコンテンツ制作、校正・リライト、アプリ企画・仕様整理、デザイン制作。">
 <meta name="twitter:image" content="https://gilvane6174.github.io/ogp.png?v=2">
 <meta name="twitter:image:alt" content="Yoshioka Yutaka｜吉岡有隆の個人サイト">
@@ -28,20 +28,23 @@
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/work.css">
 <script src="js/common.js"></script>
+<script src="js/nav.js" defer></script>
 <script src="js/ripple.js" defer></script>
 </head>
-<body class="work">
+<body class="work" id="top">
 <canvas class="ripple" aria-hidden="true"></canvas>
 <a class="skip" href="#main">本文へ</a>
 
 <header class="w-head">
   <div class="wrap">
     <a class="w-brand" href="work.html">Yoshioka Yutaka</a>
-    <nav class="w-nav" aria-label="ページ内">
+    <button class="nav-toggle" type="button" aria-controls="w-menu" aria-expanded="false" aria-label="メニューを開く" hidden><span class="nav-toggle__bar" aria-hidden="true"></span>MENU</button>
+    <nav class="w-nav" id="w-menu" aria-label="ページ内">
       <a href="#service">業務内容</a>
       <a href="#profile">概要</a>
       <a href="#contact">お問い合わせ</a>
       <a href="index.html">サイトトップ</a>
+      <div class="theme-switch theme-switch--menu" data-theme-switch hidden role="group" aria-label="表示の切り替え"></div>
     </nav>
   </div>
 </header>
@@ -61,7 +64,7 @@
       <div class="w-grid">
         <div class="w-card">
           <h3>記事・ライティング</h3>
-          <p>検索意図の整理から構成、執筆、リライトまで。読者が最後まで読み、次の行動に移れる記事をつくります。校正・監修のみのご依頼も承ります。</p>
+          <p>競合調査・キーワード選定と検索意図の整理から、構成、執筆、リライトまで。読者が最後まで読み、次の行動に移れる記事をつくります。校正・監修のみのご依頼も承ります。</p>
         </div>
         <div class="w-card">
           <h3>創作・執筆</h3>
@@ -73,7 +76,7 @@
         </div>
         <div class="w-card">
           <h3>Web・デザイン</h3>
-          <p>元Webデザイナー・コーダーの経験を活かし、Webデザイン、コーディング、画像制作に対応。自著の表紙・帯・紹介画像も自分で手がけています。</p>
+          <p>元DMM.comデザイナー・コーダーの経験を活かし、ワイヤーフレームやデザインカンプの作成からWebデザイン、コーディング、画像制作・写真加工まで対応。自著の表紙・帯・紹介画像も、イラスト以外は自分で手がけています。</p>
         </div>
       </div>
     </section>
@@ -132,18 +135,18 @@
       <h2 id="h-profile"><small>PROFILE</small>概要</h2>
       <table class="w-table">
         <tbody>
-          <tr><th scope="row">名義</th><td>吉岡有隆（Yutaka Yoshioka）<br><span class="note-small">夫婦で作品・記事を発表する際にも使用している名義です。活動内容により担当者が異なります。</span></td></tr>
+          <tr><th scope="row">名義</th><td>吉岡有隆（Yutaka Yoshioka）<br><span class="note-small">夫婦で作品・記事を発表する際にも使用している名義です。活動内容により担当者が異なります。案件によっては別名義「倉岡悠」を使用しています（ココナラでの個人活動）。</span></td></tr>
           <tr><th scope="row">活動形態</th><td>在宅でのライティング・記事制作、サイト制作を中心に活動</td></tr>
-          <tr><th scope="row">経歴</th><td>Webデザイン、Webコーディング、PCインストラクション、セキュリティ関連等の業務を経験。執筆歴 2023年〜</td></tr>
+          <tr><th scope="row">経歴</th><td>元DMM.comデザイナー。Webデザイン、Webコーディング、PCインストラクション、セキュリティ関連等の業務を経験。現在は福祉職と並行して在宅で活動。執筆歴 2023年〜</td></tr>
           <tr><th scope="row">得意分野</th><td>心理学、犯罪・サイバー犯罪対策、情報セキュリティ、IT・AI活用、読書・映画、創作</td></tr>
           <tr><th scope="row">スキル</th><td>
             <ul class="w-list">
-              <li>執筆・編集：Web記事／SEO記事／構成作成／校正・リライト／監修</li>
-              <li>Web・デザイン：Webデザイン／コーディング／画像制作／監修</li>
+              <li>執筆・編集：Web記事／SEO記事／競合調査／キーワード選定／構成作成／校正・リライト／監修</li>
+              <li>Web・デザイン：Webデザイン／コーディング／ワイヤーフレーム作成／デザインカンプ・モックアップ作成／画像制作／写真加工／監修</li>
               <li>IT・制作：MOSマスター（Microsoft Office Specialist Master）／AI活用／GitHub／個人開発・アプリ企画／サイト企画・運用</li>
             </ul>
           </td></tr>
-          <tr><th scope="row">保有資格</th><td>基本情報技術者、介護福祉士、MOSマスター（Microsoft Office Specialist Master）</td></tr>
+          <tr><th scope="row">保有資格</th><td>基本情報技術者、介護福祉士、MOSマスター（Microsoft Office Specialist Master）　ほか</td></tr>
           <tr><th scope="row">学習中の資格</th><td>情報処理安全確保支援士、G検定（JDLA Deep Learning for GENERAL）、AWS認定、ORACLE MASTER、シスコ技術者認定（取得を目指して学習中）</td></tr>
           <tr><th scope="row">出版・公開</th><td>note、Kindle、BOOTH</td></tr>
         </tbody>
@@ -159,14 +162,14 @@
         <a class="ext" href="https://note.com/yoshiokayutaka" target="_blank" rel="noopener noreferrer">note</a>
         <a class="ext" href="https://github.com/gilvane6174" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a class="ext" href="https://github.com/gilvane6174/MeteOmo" target="_blank" rel="noopener noreferrer">MeteOmo（iOSアプリ・個人開発中）</a>
-        <a class="ext" href="https://gilvane6174.github.io/Tomoshibi-atlas/" target="_blank" rel="noopener noreferrer">Tomoshibi Atlas（健康・防災・防犯・ITセキュリティの公的情報を地球儀で見る非営利サイト・運用）</a>
+        <a class="ext" href="https://gilvane6174.github.io/Tomoshibi-atlas/" target="_blank" rel="noopener noreferrer">ともしびアトラス（健康・福祉・防災・防犯・ITセキュリティの公的情報を地球儀で見る非営利サイト・運用）</a>
         <a class="ext" href="https://gilvane6174.github.io/komorebi-desk/" target="_blank" rel="noopener noreferrer">こもれびデスク（仕事・お店・くらし向けの無料記録ツール・企画/設計/開発）</a>
         <a href="novel.html">作品一覧</a>
       </div>
       <div class="w-feature">
         <p class="w-tag">FEATURED / 自主制作</p>
         <h3>こもれびデスク</h3>
-        <p>フリーランス・お店・サロン・教室・創作・福祉・くらし向けの無料の記録ツールです。用途別に12の版を用意し、予定・作業時間・売上・在庫・期限を同じ日付で重ねて見られます。HTMLファイル1つで動き、登録・広告・外部への自動送信はありません。企画から画面設計・開発・安全設計（通信の遮断、データの書き出し）まで担当しました。</p>
+        <p>フリーランス・お店・サロン・教室・創作・福祉・くらし向けの無料の記録ツールです。用途別に12の版を用意し、予定・作業時間・売上・在庫・期限を同じ日付で重ねて見られます。休み希望と勤務形態から負担の偏らないシフト案を自動で作る機能もあります。HTMLファイル1つで動き、登録・広告・外部への自動送信はありません。企画から画面設計・開発・安全設計（通信の遮断、データの書き出し）まで担当しました。</p>
         <p class="w-more"><a class="ext" href="https://gilvane6174.github.io/komorebi-desk/" target="_blank" rel="noopener noreferrer">こもれびデスクを見る</a>　<a class="ext" href="https://github.com/gilvane6174/komorebi-desk" target="_blank" rel="noopener noreferrer">GitHub</a></p>
       </div>
       <h3 class="w-sub">BOOTHで販売中のツール・キット</h3>
@@ -186,7 +189,8 @@
       <h2 id="h-contact"><small>CONTACT</small>お問い合わせ</h2>
       <p>まずはお気軽にご相談ください。ご依頼内容、ご希望の納期、おおよそのご予算をお知らせいただけると、スムーズにご提案できます。内容を拝見のうえ、お引き受けできるものにご返信いたします。内容によってはご返信できない場合があります。</p>
       <p><a class="w-cta ext" href="https://docs.google.com/forms/d/e/1FAIpQLSeaBNKQCavRffRIuYMr4G78d8dWgp1r07ret-Ar78SI8E76ow/viewform" target="_blank" rel="noopener noreferrer">お問い合わせフォームを開く</a></p>
-      <p class="note-small">お問い合わせにはGoogleフォームを使用します。入力内容（メールアドレス・お名前またはニックネーム・お問い合わせ内容など）は運営者が受け取り、お問い合わせへの対応にのみ利用します。内容によっては、担当する共同運営者・共同開発者と共有する場合があります。パスワードなどの認証情報や機密情報は入力しないでください。当サイト自体はCookieやアクセス解析を使用していません。</p>
+      <p class="note-small">お問い合わせにはGoogleフォームを使用します。入力内容（メールアドレス・お名前またはニックネーム・お問い合わせ内容など）は運営者が受け取り、お問い合わせやご依頼への対応にのみ利用します。内容によっては、担当する共同運営者・共同開発者と共有する場合があります。パスワードなどの認証情報や機密情報、口座番号は入力しないでください。当サイトはCookieやアクセス解析を使用していません（表示の切り替えと訪問回数だけを、お使いの端末内に保存します）。</p>
+      <p class="note-small">noteメンバーシップのビジネスプラン以上の加入者向けに、夫婦で運営する実務支援サービス「<a class="ext" href="https://note.com/yoshiokayutaka/n/nc51fdd4ce52d" target="_blank" rel="noopener noreferrer">わいさぽ</a>」を準備しています（2028年度以降に開始予定）。</p>
     </section>
 
   </div>
@@ -198,5 +202,6 @@
     <p>Copyright © 2023 Yutaka Yoshioka All Rights Reserved. ／ <a href="index.html">サイトトップへ</a></p>
   </div>
 </footer>
+<a class="to-top" href="#top">↑ トップへ戻る</a>
 </body>
 </html>
