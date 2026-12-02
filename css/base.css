@@ -3,6 +3,7 @@
    共通の色・文字・リンク。外部フォント不使用。
    ============================================ */
 :root {
+  color-scheme: dark;
   --bg: #000;
   --bg2: #0b0b10;
   --panel: #111118;
@@ -14,6 +15,81 @@
   --link: #6ec6ff;
   --visited: #c79bff;
   --yellow: #ffe14a;
+  /* レトロページの部品 */
+  --title: #fff;
+  --title-shadow: 2px 2px 0 #7b5cff, -1px -1px 0 #1f6fff;
+  --strong: #fff;
+  --head-bg: linear-gradient(90deg, #1b1b5e, #000);
+  --head-text: #fff;
+  --menu-bg: linear-gradient(#2a2a36, #15151c);
+  --menu-text: #fff;
+  --menu-border: #555;
+  --dot1: #ffffff22;
+  --dot2: #ffffff11;
+  --badge-bg: #0d0d0d;
+  --badge-text: #bbb;
+  --toggle-bg: #111118;
+}
+
+/* ライト表示（2000年代の白い個人サイト風）。
+   data-theme は js/common.js が付ける（初期値はダーク。JSが動かないときもダーク） */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f2ec;
+  --bg2: #ffffff;
+  --panel: #ffffff;
+  --line: #a9a9bd;
+  --text: #1e1e24;
+  --dim: #5c5c6a;
+  --accent: #0b7a3b;
+  --accent2: #c8133f;
+  --link: #0645ad;
+  --visited: #6b2c91;
+  --yellow: #8a5d00;
+  --title: #1b1b5e;
+  --title-shadow: 2px 2px 0 #cfc6ff;
+  --strong: #111;
+  --head-bg: linear-gradient(90deg, #2a3a9e, #9fb2ea);
+  --head-text: #fff;
+  --menu-bg: linear-gradient(#ffffff, #dcdce6);
+  --menu-text: #1e1e24;
+  --menu-border: #9a9aaa;
+  --dot1: #00000014;
+  --dot2: #0000000a;
+  --badge-bg: #fff;
+  --badge-text: #444;
+  --toggle-bg: #fff;
+}
+
+/* 印刷は常にライト（JSを使わない403・404ページ用。値は上のライト表示と同じ） */
+@media print {
+  :root {
+    color-scheme: light;
+    --bg: #f3f2ec;
+    --bg2: #ffffff;
+    --panel: #ffffff;
+    --line: #a9a9bd;
+    --text: #1e1e24;
+    --dim: #5c5c6a;
+    --accent: #0b7a3b;
+    --accent2: #c8133f;
+    --link: #0645ad;
+    --visited: #6b2c91;
+    --yellow: #8a5d00;
+    --title: #1b1b5e;
+    --title-shadow: 2px 2px 0 #cfc6ff;
+    --strong: #111;
+    --head-bg: linear-gradient(90deg, #2a3a9e, #9fb2ea);
+    --head-text: #fff;
+    --menu-bg: linear-gradient(#ffffff, #dcdce6);
+    --menu-text: #1e1e24;
+    --menu-border: #9a9aaa;
+    --dot1: #00000014;
+    --dot2: #0000000a;
+    --badge-bg: #fff;
+    --badge-text: #444;
+    --toggle-bg: #fff;
+  }
 }
 
 * { box-sizing: border-box; }
@@ -75,3 +151,30 @@ a.ext::after { content: " ↗"; font-size: .85em; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* ---------- ライト／ダーク切り替えボタン（js/common.js が作る） ---------- */
+.theme-toggle {
+  position: fixed; right: 12px; bottom: 12px; z-index: 900;
+  font: inherit; font-size: 12px; line-height: 1.4;
+  padding: 6px 12px; cursor: pointer;
+  background: var(--toggle-bg); color: var(--text);
+  border: 1px solid var(--line); border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .25);
+}
+.theme-toggle:hover { border-color: var(--accent); }
+.theme-toggle:focus-visible { outline: 2px dashed var(--yellow); outline-offset: 2px; }
+@media print { .theme-toggle, .theme-switch, .loading { display: none !important; } }
+
+.theme-toggle__text { margin-left: 4px; }
+
+/* ---------- 「ライト」「ダーク」の切替ボタン（js/common.js が作る） ---------- */
+.theme-switch { display: flex; justify-content: center; align-items: center; gap: 6px; margin: -4px 0 12px; font-size: 12px; }
+.theme-switch[hidden] { display: none; }
+.theme-switch__label { color: var(--dim); margin-right: 2px; }
+.theme-switch__btn {
+  font: inherit; font-size: 12px; cursor: pointer; padding: 2px 12px; min-width: 64px;
+  background: var(--menu-bg); color: var(--menu-text); border: 2px outset var(--menu-border);
+}
+.theme-switch__btn:active { border-style: inset; }
+.theme-switch__btn[aria-pressed="true"] { color: var(--yellow); border-color: var(--yellow); border-style: inset; }
+.theme-switch__btn:focus-visible { outline: 2px dashed var(--yellow); outline-offset: 2px; }

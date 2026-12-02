@@ -24,7 +24,16 @@
   var MAX_COLS = 240;      // 横方向の最大マス数
   var EDGE = 12;           // 端で波を吸収する幅（マス）
 
+  // ライト表示では白い水面にし、波の斜面だけを淡い灰色の陰影で見せる（js/common.js の切り替えに追従）
+  var light = document.documentElement.getAttribute("data-theme") === "light";
+
   var cols, rows, cur, prev, base, damp, image, viewW, viewH;
+
+  // ライト表示の明るさ：下地はほぼ白、波の斜面は明るい側を白に飛ばし、暗い側だけ灰色にする
+  function lightTone(v, b) {
+    var t = 254 - (b - 8) * 0.06 + (v - b) * 0.6;
+    return t > 255 ? 255 : t;
+  }
   var nextDropAt = 0, lastTime = 0, carry = 0, frameId = 0;
 
   function setup() {
@@ -50,7 +59,7 @@
         // 画面の端で波を吸収し、四角い反射が出ないようにする
         var edge = Math.min(x, y, cols - 1 - x, rows - 1 - y);
         damp[i] = edge < EDGE ? DAMPING * (0.86 + 0.14 * edge / EDGE) : DAMPING;
-        image.data[o] = image.data[o + 1] = image.data[o + 2] = base[i];
+        image.data[o] = image.data[o + 1] = image.data[o + 2] = light ? lightTone(base[i], base[i]) : base[i];
         image.data[o + 3] = 255;
       }
     }
@@ -97,6 +106,7 @@
         var v = base[i] + slope * 1.15;
         if (slope > 18) v += (slope - 18) * 1.6; // 波の稜線の照り返し
         var o = i * 4;
+        if (light) v = lightTone(v, base[i]);
         px[o] = px[o + 1] = px[o + 2] = v;
         px[o + 3] = 255;
       }
@@ -137,6 +147,14 @@
   }
 
   setup();
+  document.addEventListener("yy-themechange", function () {
+    light = document.documentElement.getAttribute("data-theme") === "light";
+    var keep = cur, keepPrev = prev;
+    setup();
+    // 画面サイズが変わっていなければ波の状態を引き継ぐ（大きさが違うときは作り直したものを使う）
+    if (keep && keep.length === cur.length) { cur = keep; prev = keepPrev; }
+    draw();
+  });
   if (reduceMotion) { stillImage(); return; }
 
   document.addEventListener("visibilitychange", function () {
