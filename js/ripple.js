@@ -71,6 +71,8 @@
     var y = Math.round(rows / 2 + (Math.random() - 0.5) * rows * 0.24);
     var r = 3 + Math.floor(Math.random() * 2);
     var power = 120 + Math.random() * 140;
+    // 金色の粒子（js/gold.js）に、落ちた場所と波の進む速さ（1秒あたりの画面幅比）を知らせる
+    try { document.dispatchEvent(new CustomEvent("yy-drop", { detail: { x: x / cols, y: y / rows, speed: 49 / cols } })); } catch (e) { /* 波紋だけ動く */ }
     for (var dy = -r; dy <= r; dy++) {
       for (var dx = -r; dx <= r; dx++) {
         var px = x + dx, py = y + dy;

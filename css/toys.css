@@ -1,0 +1,48 @@
+/* toys.css — HOMEの画面の写真・紹介動画・おすすめ・スクリーンセーバー。js/toys.js と対 */
+.toy-btn {
+  min-height: 40px; padding: 4px 14px; font: inherit; font-size: 13px; line-height: 1.35; cursor: pointer;
+  background: var(--menu-bg); color: var(--menu-text); border: 2px outset var(--menu-border);
+}
+.toy-btn:active { border-style: inset; }
+.toy-btn:focus-visible, .movie summary:focus-visible { outline: 2px dashed var(--yellow); outline-offset: 2px; }
+
+/* 紹介の要点と、画面の写真（押すと大きい写真） */
+.feat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 22px; list-style: none; margin: 0 0 .7em; padding: 0; font-size: 14px; }
+.feat b { display: block; color: var(--accent); }
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 0 .8em; }
+.shots figure { margin: 0; }
+.shots a { display: block; }
+.shots img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line); }
+.shots a:hover img { border-color: var(--yellow); }
+.shots figcaption { margin-top: 3px; font-size: 12px; line-height: 1.5; color: var(--dim); }
+
+/* 紹介動画（押すと開く） */
+.movie { margin: 0 0 .55em; }
+.movie summary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 4px 16px; cursor: pointer; list-style: none;
+  background: var(--menu-bg); color: var(--menu-text); border: 2px outset var(--menu-border); font-size: 13px;
+}
+.movie summary::-webkit-details-marker { display: none; }
+.movie summary::before { content: "▶"; color: var(--accent); font-size: 12px; }
+.movie[open] summary { border-style: inset; }
+.movie[open] summary::before { content: "■"; }
+.movie video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin-top: 10px; background: #000; border: 1px solid var(--line); }
+
+/* 管理人のおすすめ：左に内容、右にボタン */
+.pick .box__body { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 16px; }
+.pick .box__body p { margin: 0; }
+.pick__card { min-height: 5.6em; }
+.pick__kind { display: inline-block; padding: 0 8px; border: 1px solid var(--accent); color: var(--accent); font-size: 11px; line-height: 1.6; }
+.pick__title { font-weight: bold; }
+.pick__text { font-size: 13px; }
+
+.saver { position: fixed; inset: 0; z-index: 990; width: 100%; height: 100%; background: #000; cursor: none; }
+
+@media (max-width: 599px) {
+  .feat { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .pick .box__body { grid-template-columns: minmax(0, 1fr); }
+  .pick .toy-btn, .movie summary { width: 100%; }
+}
+@media (max-width: 349px) { .movie summary { padding: 4px 6px; font-size: 12px; } }
+@media print { .pick, .movie, .saver { display: none !important; } .feat li, .shots figure { break-inside: avoid; } }

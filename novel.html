@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; manifest-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; manifest-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>NOVEL / ARTICLE｜吉岡有隆の小説・記事 | Yoshioka Yutaka</title>
 <link rel="canonical" href="https://gilvane6174.github.io/novel.html">
@@ -24,22 +24,30 @@
 <meta name="twitter:image" content="https://gilvane6174.github.io/ogp.png?v=2">
 <meta name="twitter:image:alt" content="Yoshioka Yutaka｜吉岡有隆の個人サイト">
 <meta property="og:image:type" content="image/png">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="吉岡有隆">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/retro.css">
 <script src="js/common.js"></script>
+<script src="js/nav.js" defer></script>
 </head>
 <body class="retro">
 <a class="skip" href="#main">本文へ</a>
 <div class="wrap">
 
   <header class="site-head">
+    <button class="retro-toggle nav-toggle" type="button" aria-controls="r-menu" aria-expanded="false" aria-label="メニューを開く" hidden><span class="retro-toggle__bar" aria-hidden="true"></span><span class="retro-toggle__txt" aria-hidden="true">MENU</span></button>
     <p class="site-title">Yoshioka Yutaka</p>
     <p class="site-sub">NOVEL / ARTICLE</p>
   </header>
 
   <nav aria-label="メインメニュー">
-    <ul class="menu">
+    <ul class="menu" id="r-menu">
       <li><a href="index.html">HOME</a></li>
       <li><a href="about.html">ABOUT</a></li>
       <li><a href="novel.html" aria-current="page">NOVEL / ARTICLE</a></li>
@@ -62,19 +70,21 @@
           <li>
             <h3>『二重感嘆符』</h3>
             <p class="catch">ー恋人が疑ったのは浮気。警察が疑ったのは、殺人。ー</p>
-            <p class="desc">札幌でエンジニアとして真面目に勤務をしている高倉有理は、笠木創也という同性の恋人が居る。高倉はある日恋人の笠木に、高倉が知らない女性と密会をしていると浮気を疑われる。その後高倉は、連続女性誘拐殺人事件の犯人としても警察に疑われるようになる。高倉はアリバイがあるのだが、次第に高倉の情緒不安定な面が露わになっていき……。人格が二重に交わる、サイコサスペンスミステリー。</p>
+            <p class="desc">札幌でエンジニアとして真面目に勤務をしている高倉有理には、笠木創也という同性の恋人が居る。高倉はある日恋人の笠木に、高倉が知らない女性と密会をしていると浮気を疑われる。その後高倉は、連続女性誘拐殺人事件の犯人としても警察に疑われるようになる。高倉はアリバイがあるのだが、次第に高倉の情緒不安定な面が露わになっていき……。人格が二重に交わる、サイコサスペンスミステリー。</p>
+            <p class="note-small">※BOOTH版は成人向けです。18歳未満の方の閲覧はご遠慮ください。</p>
             <p class="links"><a class="ext" href="https://www.amazon.co.jp/dp/B0FSSM18LL" target="_blank" rel="noopener noreferrer">Kindleで読む</a><a class="ext" href="https://yoshiokayutaka.booth.pm/items/8112125" target="_blank" rel="noopener noreferrer">BOOTHで読む</a><a class="ext" href="https://note.com/yoshiokayutaka/m/m3c563ca23bde" target="_blank" rel="noopener noreferrer">note版を読む</a></p>
           </li>
           <li>
             <h3>『乱数のシード』</h3>
             <p class="catch">ー様々な人間がそれぞれ何かに執着するサスペンスー</p>
-            <p class="desc">「一連の殺人事件は、私が主犯です」連続撲殺事件の犯人を追っていた森警部補に、自首をしてきた高倉有隆。高倉有隆は連続女性誘拐殺人事件の犯人である弟の、高倉有理の証拠隠滅に加担した過去のある共犯者で、加害者遺族だ。高倉有理は事件後焼身自殺をし、高倉有隆は証拠隠滅罪で懲役二年、執行猶予三年で釈放された。罪を告白する言葉を聞いている森警部補は、アリバイのあるはずの高倉有隆を不信に思うが怒りが込み上げる。様々な人間の視点から描かれる、絡み合う人間心理を描いたサイコサスペンス。</p>
+            <p class="desc">「一連の殺人事件は、私が主犯です」連続撲殺事件の犯人を追っていた森警部補に、自首をしてきた高倉有隆。高倉有隆は連続女性誘拐殺人事件の犯人である弟の、高倉有理の証拠隠滅に加担した過去のある共犯者で、加害者遺族だ。高倉有理は事件後焼身自殺をし、高倉有隆は証拠隠滅罪で懲役二年、執行猶予三年で釈放された。罪を告白する言葉を聞いている森警部補は、アリバイのあるはずの高倉有隆を不審に思うが怒りが込み上げる。様々な人間の視点から描かれる、絡み合う人間心理を描いたサイコサスペンス。</p>
             <p class="links"><a class="ext" href="https://note.com/yoshiokayutaka/m/maa8d60a3ae51" target="_blank" rel="noopener noreferrer">note版を読む</a></p>
           </li>
           <li>
             <h3>『Guardians ～お前の笑顔がまた見たい～』</h3>
             <p class="catch">――舞台は日本から中国へ。警察官、ハッカー、詐欺師という異色の三人が手を組む、クライムサスペンス・ミステリー。</p>
             <p class="desc">幼少期に拉致された弟の行方を追い続ける公安捜査官・小柳光。AI技術により復元された「成長後の弟の顔」が、ある犯罪者のパソコンから発見された写真と酷似していることが判明する。写真が示す先は中国だった。光は単身中国へと潜入し、ダークウェブ上で活動するハッカー・ロンと出会う。彼は師匠ジョンの冤罪を晴らすため、危険な計画に手を染める男だった。それぞれの思惑と過去を抱え、光は国境を越えた犯罪ネットワークの核心へと迫っていく。弟の行方、冤罪事件、そして国家を跨ぐ闇。公安、ハッカー、詐欺師が交錯するとき、失われた兄弟の絆と隠された真実が徐々に浮かび上がる――。</p>
+            <p class="note-small">※BOOTH版は成人向けです。18歳未満の方の閲覧はご遠慮ください。</p>
             <p class="links"><a class="ext" href="https://www.amazon.co.jp/dp/B0FTSFD9T6" target="_blank" rel="noopener noreferrer">Kindleで読む</a><a class="ext" href="https://yoshiokayutaka.booth.pm/items/8112154" target="_blank" rel="noopener noreferrer">BOOTHで読む</a><a class="ext" href="https://note.com/yoshiokayutaka/m/m75891bb9ccd9" target="_blank" rel="noopener noreferrer">note版を読む</a></p>
           </li>
           <li>
@@ -82,18 +92,6 @@
             <p class="catch">「お前の為に助けてやるよ……“死ぬほど”な」―善悪の境が溶け込む、クライムサイコサスペンス―</p>
             <p class="desc">人間というものは、罪を犯しても裁かれずに生きている者の方が多い。技術者でありCGクリエイターでもある佐伯龍之介は、“救済屋”と名乗る謎の人物として人知れず活動をしていた。佐伯は言う。「俺は“告発の手助け”なんてしない。しても奴らは言い逃れる。俺は君達を助けるだけだよ。君達がどう奴らを“壊す”か、どう“殺す”か、その“偽善破壊の手助け”をするだけだ。」やがて、佐伯の活動がメディアに囁かれ始める。「偽善者を壊す、ブラックメシア」と。</p>
             <p class="links"><a class="ext" href="https://note.com/yoshiokayutaka/m/m09d80c5c579c" target="_blank" rel="noopener noreferrer">note版を読む</a></p>
-          </li>
-          <li>
-            <h3>『海に流れる～星今宵（ほしこよい）編～』</h3>
-            <p class="catch">―名前を忘れられた者達から世界の裏へ消えていく。「……僕は誰だ？」―</p>
-            <p class="desc">函館の外れにある二階建ての小さな古いアパート。そこにひっそり暮らす“僕”、優（ゆう）は、過去を失い、今は淡々と清掃の仕事をしながら一人で静かに生きている。だが周囲で不可解な事件が続発する。人が“姿だけ残して”消えるのだ。「あなた、本当に“優”なの？」そう問う正体不明の女性、“花音（かのん）”が現れる。徐々に優が思い出す、謎のワンピース姿の女性の輪郭。そしてその女性にやっと出会う優だが、女性の顔はよく見ると優と瓜二つだった。さらに街から消えていった人々は、全て優と関わった人物であり……。港町の七夕の日に起こる、記憶を辿るホラーミステリーサスペンス。</p>
-            <p class="links"><a class="ext" href="https://note.com/yoshiokayutaka/m/mb1614a1ce1ad" target="_blank" rel="noopener noreferrer">note版を読む</a></p>
-          </li>
-          <li>
-            <h3>『君へ捧ぐ小説～僕の生き延びた日々と本心～』</h3>
-            <p class="catch">ー怒らない、遮らない、嫌いにならない。それでも本当に届けたかった相手はー</p>
-            <p class="desc">愛しているのに、触れられない。話したいのに、言葉が届かない。結婚五年目。妻との間に長い沈黙を抱えた三嶋聡は、孤独を埋めるように一体の等身大ドールを迎える。それは怒らない。遮らない。嫌いにならない。名前を「ゆい」と付けたその存在へ、聡は少しずつ自分の本心を語り始める。けれど、その言葉は本当は誰に届けたかったものなのか。これは人間と人形の恋を描く物語ではない。言葉に出来なくなった愛と、壊れかけた夫婦、そして「もう一度誰かと向き合うこと」を描く物語。届かなかった声を、君へ。</p>
-            <p class="links"><a class="ext" href="https://note.com/yoshiokayutaka/m/m454bc4303d77" target="_blank" rel="noopener noreferrer">note版を読む</a></p>
           </li>
           <li>
             <h3>『短編集「遺書を集める遺書屋」』</h3>
@@ -116,7 +114,7 @@
               <li>
                 <h4>『人工の庭先で』</h4>
                 <p class="catch">ー二十歳まで生きられない少年が、恋という計算外に出会う。ー</p>
-                <p class="desc">「二十歳まで生きられない」……そう宣告された遺伝子改造児の少年ケインは、函館の高校で「普通の生活」を観察するように過ごしている。右耳の奥では、亡き親友シェーンを模して自作したAIが、時折ケインの思考に入り込んでくる。恋愛など不要、人生は合理的に閉じるべきだと信じていた冷めたケインの前に、同級生の女の子、フナちゃんが現れる。会話と外出、予測不能な感情が、彼の「余命」の意味を少しずつ変えていく。近未来SF風恋愛小説。中編。</p>
+                <p class="desc">「二十歳まで生きられない」……そう宣告された遺伝子改造児の少年ケインは、海の見える町の高校で「普通の生活」を観察するように過ごしている。右耳の奥では、亡き親友シェーンを模して自作したAIが、時折ケインの思考に入り込んでくる。恋愛など不要、人生は合理的に閉じるべきだと信じていた冷めたケインの前に、同級生の女の子、フナちゃんが現れる。会話と外出、予測不能な感情が、彼の「余命」の意味を少しずつ変えていく。近未来SF風恋愛小説。中編。</p>
               </li>
               <li>
                 <h4>『死ねないバンドマン』</h4>
@@ -144,7 +142,7 @@
                 <p class="desc">母の遺したアイデアノートを頼りに小説を書く男。幼い頃から刷り込まれてきたのは、愛情というより執念だった。創作に取り憑かれた母の記憶、書けない苦しみ、壊れていく日常。やがて「親子の継承」は才能や夢ではなく、狂気そのものの受け渡しへと変貌していく。創作と支配、愛憎と殺意が絡み合う、陰鬱で不穏なサイコサスペンス。</p>
               </li>
               </ul>
-              <p class="note-small">ほかの短編も、短編集マガジンで順次更新中です。短編集は、共作の作家さんの作品も収録してKindleで出版予定です。</p>
+              <p class="note-small">ほかの短編も、短編集マガジンで公開しています。短編集は、共作の作家さんの作品も収録してKindleで出版予定です。</p>
             </details>
           </li>
         </ul>
@@ -182,7 +180,7 @@
     <section class="box" aria-labelledby="h-more">
       <h2 class="box__head" id="h-more">作品進捗など</h2>
       <div class="box__body">
-        <p>作品進捗など詳細はX、noteよりお越しください<a class="hidden-door" href="basement.html" aria-label="地下室">。</a></p>
+        <p>作品進捗など詳細はX、noteよりお越しください<a class="hidden-door" href="basement.html" rel="nofollow" aria-label="地下室">。</a></p>
         <p><a class="ext" href="https://x.com/yoshiokayutaka_" target="_blank" rel="noopener noreferrer">Xアカウント</a>　<a class="ext" href="https://note.com/yoshiokayutaka" target="_blank" rel="noopener noreferrer">note</a></p>
       </div>
     </section>
