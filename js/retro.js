@@ -11,7 +11,7 @@
  *  - 外部通信なし（fetch / XHR / 外部画像 / 解析タグを使わない）
  *  - DOM へは textContent と createElement だけで書き込む（innerHTML 不使用）
  *  - URL パラメータやハッシュを読まない（反射型 XSS の入口を作らない）
- *  - localStorage は「この端末で何回来たか」の数字だけ。失敗しても動く
+ *  - localStorage は「この端末で何回来たか」の数字と、読み込み画面を出した日だけ。失敗しても動く
  */
 (function () {
   "use strict";
@@ -97,11 +97,10 @@
       for (var q = 0; q < pick.length; q++) if (data[pick[q]].weird === true) hasWeird = true;
       if (!hasWeird) {
         for (var r = limit; r < order.length; r++) {
-          if (data[order[r]].weird === true) { pick[pick.length - 1 < 0 ? 0 : pick.length - 1] = order[r]; break; }
+          if (data[order[r]].weird === true) { pick[limit - 1] = order[r]; break; }
         }
       }
     }
-    var shown = 0;
     for (var pi = 0; pi < pick.length; pi++) {
       var i = pick[pi];
       var n = data[i];
@@ -135,7 +134,6 @@
         li.appendChild(u);
       }
       ul.appendChild(li);
-      shown++;
     }
   }
 
@@ -182,6 +180,12 @@
     if (!document.body.hasAttribute("data-loading")) return;
     // 動きを減らす設定の人には読み込み演出を出さない
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // 1日に1回だけ出す
+    try {
+      var today = now.getFullYear() + "-" + (now.getMonth() + 1) + "-" + now.getDate();
+      if (window.localStorage.getItem("yy-loading") === today) return;
+      window.localStorage.setItem("yy-loading", today);
+    } catch (e) { /* 覚えられないときは、そのまま出す */ }
     var ov = document.createElement("div");
     ov.className = "loading";
     ov.setAttribute("role", "status");

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; manifest-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; manifest-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>吉岡有隆｜Yoshioka Yutaka</title>
 <link rel="canonical" href="https://gilvane6174.github.io/">
@@ -24,27 +24,38 @@
 <meta name="twitter:image" content="https://gilvane6174.github.io/ogp.png?v=2">
 <meta name="twitter:image:alt" content="Yoshioka Yutaka｜吉岡有隆の個人サイト">
 <meta property="og:image:type" content="image/png">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="吉岡有隆">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Person", "name": "吉岡有隆", "alternateName": ["よしおか ゆたか", "Yoshioka Yutaka"], "url": "https://gilvane6174.github.io/", "jobTitle": "小説家・Webライター", "description": "心理サスペンスやミステリーの小説、SEO記事制作、個人開発に取り組む書き手。", "sameAs": ["https://note.com/yoshiokayutaka", "https://x.com/yoshiokayutaka_", "https://www.youtube.com/@yoshiokayutaka", "https://github.com/gilvane6174", "https://yoshiokayutaka.booth.pm/", "https://yoshiokayutaka.hateblo.jp/"]}, {"@context": "https://schema.org", "@type": "WebSite", "name": "吉岡有隆｜Yoshioka Yutaka", "url": "https://gilvane6174.github.io/", "inLanguage": "ja"}]</script>
 
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/retro.css">
+<link rel="stylesheet" href="css/toys.css">
 <script src="js/common.js"></script>
 <script src="data/news.js" defer></script>
+<script src="data/picks.js" defer></script>
 <script src="js/retro.js" defer></script>
+<script src="js/nav.js" defer></script>
+<script src="js/toys.js" defer></script>
 </head>
 <body class="retro" data-loading>
 <a class="skip" href="#main">本文へ</a>
 <div class="wrap">
 
   <header class="site-head">
+    <button class="retro-toggle nav-toggle" type="button" aria-controls="r-menu" aria-expanded="false" aria-label="メニューを開く" hidden><span class="retro-toggle__bar" aria-hidden="true"></span><span class="retro-toggle__txt" aria-hidden="true">MENU</span></button>
     <p class="site-title">Yoshioka Yutaka</p>
     <p class="site-sub">Writing / Creative Works / Development</p>
-    <div class="ticker" aria-hidden="true"><span>ようこそ吉岡有隆のホームページへ！ ★ 当サイトはリンクフリーです ★ 無断転載・AI学習への無断利用はご遠慮ください ★ キリ番を踏んだ方は……特に何もしなくて大丈夫です ★ Since 2023.09.21</span></div>
+    <div class="ticker" aria-hidden="true"><span>ようこそ吉岡有隆のホームページへ！ ★ 当サイトはリンクフリーです ★ 無断転載はご遠慮ください ★ キリ番を踏んだ方は……特に何もしなくて大丈夫です ★ Since 2023.09.21</span></div>
   </header>
 
   <nav aria-label="メインメニュー">
-    <ul class="menu">
+    <ul class="menu" id="r-menu">
       <li><a href="index.html" aria-current="page">HOME</a></li>
       <li><a href="about.html">ABOUT</a></li>
       <li><a href="novel.html">NOVEL / ARTICLE</a></li>
@@ -66,11 +77,11 @@
       </div>
     </section>
 
-    <section class="box" aria-labelledby="h-intro">
+    <section class="box box--lines" aria-labelledby="h-intro">
       <h2 class="box__head" id="h-intro">はじめに</h2>
       <div class="box__body">
-        <p>書くこと、つくること、仕組みを考えること。吉岡有隆はこの三つを行き来しながら活動しています。</p>
-        <p>昼はWeb記事とSEOコンテンツの書き手。夜は人間の心理と闇をのぞき込む小説家。その合間に、アプリやサイト、ツールの設計図を引いています。</p>
+        <p>吉岡有隆です。昼はWeb記事とサイトの制作、夜は小説の執筆かアプリの開発をしています。ボランティアで、介護食に関する活動もしています。</p>
+        <p>個人で制作した「<a href="#h-atlas">ともしびアトラス</a>」と「<a href="#h-komorebi">こもれびデスク</a>」も、このページでご紹介しています。</p>
         <p>人物紹介は「<a href="about.html">ABOUT</a>」、作品は「<a href="novel.html">NOVEL / ARTICLE</a>」へ。お仕事のご相談は「<a href="work.html">ご依頼の方へ</a>」をどうぞ。</p>
       </div>
     </section>
@@ -88,20 +99,20 @@
     <section class="box" aria-labelledby="h-work">
       <h2 class="box__head" id="h-work">WORK / DEVELOPMENT</h2>
       <div class="box__body">
-        <p>Web記事やSEOコンテンツを、競合調査・キーワード選定と検索意図の整理から、構成、執筆、リライトまで一続きで手がけています。</p>
-        <p>開発では、アプリやサイトの企画・設計、コーディング、セキュリティを考えた運営まで担当。「使う人がどこで迷うか」を言葉にして、形にしていきます。</p>
-        <p><a class="ext" href="https://yoshiokayutaka.hateblo.jp/" target="_blank" rel="noopener noreferrer">はてなブログ（記事サンプル）</a>　<a class="ext" href="https://github.com/gilvane6174" target="_blank" rel="noopener noreferrer">GitHub</a>　<a href="work.html">ご依頼の方へ</a></p>
+        <p>Web記事やSEOコンテンツを、競合調査・キーワード選定から構成、執筆、リライトまで手がけています。校正のみのご依頼もお受けしています。デザイナーなので、画面のデザインとコーディングにも対応しています。制作事例と進め方は「ご依頼の方へ」にまとめました。</p>
+        <p class="linkrow"><a class="ext" href="https://yoshiokayutaka.hateblo.jp/" target="_blank" rel="noopener noreferrer">はてなブログ（記事サンプル）</a>
+          <a class="ext" href="https://github.com/gilvane6174" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="work.html">ご依頼の方へ</a></p>
       </div>
     </section>
 
     <section class="box" aria-labelledby="h-novel">
       <h2 class="box__head" id="h-novel">NOVEL / CREATIVE WORKS</h2>
       <div class="box__body">
-        <p>ミステリー、サスペンス、クライムノワール、ホラー。善意と狂気の境目で揺れる人間を書いています。</p>
-        <p>長編・中編・短編はnoteで公開し、一部はKindleとBOOTHで電子書籍にしています。表紙と帯も、イラスト以外は自作です。</p>
-        <p>
-          <a class="ext" href="https://note.com/yoshiokayutaka/" target="_blank" rel="noopener noreferrer">note</a>　
-          <a class="ext" href="https://www.amazon.co.jp/dp/B0FTSFD9T6" target="_blank" rel="noopener noreferrer">Kindle</a>　
+        <p>ミステリー、サスペンス、クライムノワール、ホラー。善意と狂気の境目で揺れる人間を書いています。長編・中編・短編はnoteで公開し、一部はKindleとBOOTHで電子書籍にしています。表紙と帯も、イラスト以外は自作です。</p>
+        <p class="linkrow">
+          <a class="ext" href="https://note.com/yoshiokayutaka/" target="_blank" rel="noopener noreferrer">note</a>
+          <a class="ext" href="https://www.amazon.co.jp/dp/B0FTSFD9T6" target="_blank" rel="noopener noreferrer">Kindle（Guardians）</a>
           <a class="ext" href="https://yoshiokayutaka.booth.pm/" target="_blank" rel="noopener noreferrer">BOOTH</a>
         </p>
       </div>
@@ -110,16 +121,56 @@
     <section class="box" aria-labelledby="h-atlas">
       <h2 class="box__head" id="h-atlas">ともしびアトラス</h2>
       <div class="box__body">
-        <p>人の病とこころの不調、AI（SI）やIT・社会システムの課題と支えを、ひとつの地球儀で。感染症・こころと福祉・医療研究の公表情報に、AIやIT・社会システムを脅かすセキュリティ上の脅威、災害や犯罪の情報を重ねた、非営利のリンク集です。人の健康とシステムや社会の不調を見比べ、その関わりに気づくことで、暮らしの備えに役立てることを目指しています。福祉の相談先を困りごと別・都道府県別に探せるまとめページや、世界銀行の公開データで国をくらべるページ、日本の世界遺産をめぐるページもあります。</p>
-        <p><a class="ext" href="https://gilvane6174.github.io/Tomoshibi-atlas/" target="_blank" rel="noopener noreferrer">ともしびアトラス</a></p>
+        <p>世界と日本の公的な情報を、ひとつの地球儀から探せる非営利のサイトです。感染症、こころと福祉、防災、防犯、ITセキュリティなど12の分野があり、日本語と英語に対応しています。</p>
+        <ul class="feat">
+          <li><b>困ったとき</b>福祉の相談先を困りごと別・都道府県別に探せます。急な病気やけが、災害、国ごとの緊急の番号のページもあります。</li>
+          <li><b>今日の世界</b>天気、地震、手続きの期限、催しをまとめています。青空文庫で読める作品を、1日に1つ紹介する欄もあります。</li>
+          <li><b>学ぶ・くらべる</b>英単語・心理学・ITの用語カードと、世界銀行の公開データで国をくらべるページがあります。</li>
+          <li><b>ほっとする</b>眠れない夜のための「夜の港」、地球から銀河まで遠ざかる「宇宙へ」、24の部屋がある創作の展示室「吉岡美術館」。</li>
+        </ul>
+        <p>新着の見出しは、情報源に合わせて1時間〜1日ごとに自動で取得しています。</p>
+        <div class="shots">
+          <figure><a href="media/atlas-1.jpg"><img src="media/atlas-1.jpg" width="960" height="540" loading="lazy" alt="地球儀のトップ画面"></a><figcaption>地球儀から国・分野を選ぶ</figcaption></figure>
+          <figure><a href="media/atlas-2.jpg"><img src="media/atlas-2.jpg" width="960" height="540" loading="lazy" alt="「今日の世界」の画面"></a><figcaption>天気や暦の「今日の世界」</figcaption></figure>
+          <figure><a href="media/atlas-3.jpg"><img src="media/atlas-3.jpg" width="960" height="540" loading="lazy" alt="「夜の港」の画面"></a><figcaption>眠れない夜のための「夜の港」</figcaption></figure>
+          <figure><a href="media/atlas-4.jpg"><img src="media/atlas-4.jpg" width="960" height="540" loading="lazy" alt="暖炉と雪の窓辺を描いた展示の画面"></a><figcaption>吉岡美術館「雪の保管部屋」</figcaption></figure>
+          <figure><a href="media/atlas-5.jpg"><img src="media/atlas-5.jpg" width="960" height="540" loading="lazy" alt="雨の夜の駅を描いた展示の画面"></a><figcaption>吉岡美術館「誰もいない駅」</figcaption></figure>
+          <figure><a href="media/atlas-6.jpg"><img src="media/atlas-6.jpg" width="960" height="540" loading="lazy" alt="ひらがな表示にした救急のページの画面"></a><figcaption>ひらがな表示の救急ページ</figcaption></figure>
+        </div>
+        <details class="movie">
+          <summary>紹介動画（1分半・音あり）</summary>
+          <video controls playsinline preload="none" width="1280" height="720" poster="media/tomoshibi-atlas.jpg" aria-label="ともしびアトラスの紹介動画"><source src="media/tomoshibi-atlas.mp4" type="video/mp4"></video>
+        </details>
+        <p class="more-link"><a href="work.html#case-atlas">ともしびアトラスの機能・仕組み・安全対策をくわしく読む</a></p>
+        <p class="linkrow"><a class="ext" href="https://gilvane6174.github.io/Tomoshibi-atlas/" target="_blank" rel="noopener noreferrer">ともしびアトラス</a> <a class="ext" href="https://gilvane6174.github.io/Tomoshibi-atlas/today.html" target="_blank" rel="noopener noreferrer">今日の世界</a> <a class="ext" href="https://gilvane6174.github.io/Tomoshibi-atlas/midnight-harbor.html" target="_blank" rel="noopener noreferrer">夜の港</a> <a class="ext" href="https://gilvane6174.github.io/Tomoshibi-atlas/museum/" target="_blank" rel="noopener noreferrer">吉岡美術館</a></p>
       </div>
     </section>
 
     <section class="box" aria-labelledby="h-komorebi">
       <h2 class="box__head" id="h-komorebi">こもれびデスク</h2>
       <div class="box__body">
-        <p>仕事も、お店も、くらしも。自分のペースで記録できる、ひとつの机。フリーランス・お店・サロン・教室・創作・福祉・くらし向けに、用途別の12の版を用意した無料の記録ツールです。HTMLファイル1つで動き、登録・広告・外部への自動送信はありません。記録は使う人の端末の中だけに保存されます。シフト機能では、休み希望と勤務形態から負担の偏らないシフト案を自動で作り、そのまま印刷できます（祝日の扱いや追加の休日にも対応）。</p>
-        <p><a class="ext" href="https://gilvane6174.github.io/komorebi-desk/" target="_blank" rel="noopener noreferrer">こもれびデスク</a></p>
+        <p>仕事も、お店も、くらしも。自分のペースで記録できる、ひとつの机。フリーランス・お店・サロン・教室・創作・福祉・くらし向けに、用途別の12の版を用意した無料の記録ツールです。</p>
+        <ul class="feat">
+          <li><b>ダウンロードして使う</b>HTMLファイル1つで動きます。登録も広告もなく、記録は使う人の端末の中だけに保存されます。</li>
+          <li><b>シフト案を作る</b>休み希望と勤務形態から負担の偏らない案を作り、そのまま印刷できます。</li>
+          <li><b>決まりに合わせる</b>消費税の税率や、福祉の日数・工賃の数え方を、使う場所に合わせて決められます。</li>
+          <li><b>見た目を選ぶ</b>10色から選べて、明るさと文字の大きさも変えられます。</li>
+        </ul>
+        <div class="shots">
+          <figure><a href="media/komorebi-1.jpg"><img src="media/komorebi-1.jpg" width="960" height="540" loading="lazy" alt="シフト表の画面"></a><figcaption>希望から作ったシフト案</figcaption></figure>
+          <figure><a href="media/komorebi-2.jpg"><img src="media/komorebi-2.jpg" width="960" height="540" loading="lazy" alt="お店の画面"></a><figcaption>お店の売上と発注リスト</figcaption></figure>
+          <figure><a href="media/komorebi-3.jpg"><img src="media/komorebi-3.jpg" width="960" height="540" loading="lazy" alt="体調記録の画面"></a><figcaption>体調と働き方の記録</figcaption></figure>
+          <figure><a href="media/komorebi-4.jpg"><img src="media/komorebi-4.jpg" width="960" height="540" loading="lazy" alt="福祉施設利用者版の画面"></a><figcaption>ひとつずつ答える利用者版</figcaption></figure>
+          <figure><a href="media/komorebi-5.jpg"><img src="media/komorebi-5.jpg" width="960" height="540" loading="lazy" alt="色を選ぶ画面"></a><figcaption>10色から選べる見た目</figcaption></figure>
+          <figure><a href="media/komorebi-6.jpg"><img src="media/komorebi-6.jpg" width="960" height="540" loading="lazy" alt="暗い表示のホーム画面"></a><figcaption>全部の画面が入ったフル版</figcaption></figure>
+        </div>
+        <details class="movie">
+          <summary>紹介動画（1分20秒・音あり）</summary>
+          <video controls playsinline preload="none" width="1280" height="720" poster="media/komorebi-desk.jpg" aria-label="こもれびデスクの紹介動画"><source src="media/komorebi-desk.mp4" type="video/mp4"></video>
+        </details>
+        <p class="note-small">画面の中の記録は、すべて架空のサンプルです。</p>
+        <p class="more-link"><a href="work.html#case-komorebi">こもれびデスクの機能・仕組み・安全対策をくわしく読む</a></p>
+        <p class="linkrow"><a class="ext" href="https://gilvane6174.github.io/komorebi-desk/" target="_blank" rel="noopener noreferrer">こもれびデスク</a></p>
       </div>
     </section>
 
@@ -127,7 +178,16 @@
       <h2 class="box__head" id="h-ysupport">わいさぽ 〜わいがちょっとサポート〜</h2>
       <div class="box__body">
         <p>調べる・整理する・ちょっと作る。noteメンバーシップ「吉岡有隆のよろず闇工房」と連動した、夫婦で運営する実務支援サービスです。現在準備中で、<strong>2028年度以降の開始</strong>を予定しています。開始後は、ビジネスプラン以上の加入者の方が、記事制作・画像・資料・ツール・調査などを会費の範囲内で毎月ご依頼いただける予定です。</p>
-        <p><a class="ext" href="https://note.com/yoshiokayutaka/n/nc51fdd4ce52d" target="_blank" rel="noopener noreferrer">わいさぽのご案内（note）</a>　<a class="ext" href="https://ameblo.jp/yoshioka-y/" target="_blank" rel="noopener noreferrer">わいさぽブログ</a></p>
+        <p class="linkrow"><a class="ext" href="https://note.com/yoshiokayutaka/n/nc51fdd4ce52d" target="_blank" rel="noopener noreferrer">わいさぽのご案内（note）</a>
+          <a class="ext" href="https://ameblo.jp/yoshioka-y/" target="_blank" rel="noopener noreferrer">わいさぽブログ</a></p>
+      </div>
+    </section>
+
+    <section class="box pick" id="pick" aria-labelledby="h-pick" hidden>
+      <h2 class="box__head" id="h-pick">管理人のおすすめ</h2>
+      <div class="box__body">
+        <div class="pick__card" id="pick-card" aria-live="polite"></div>
+        <p><button class="toy-btn" type="button" id="pick-next">ほかのおすすめを見る</button></p>
       </div>
     </section>
 
@@ -135,8 +195,8 @@
       <h2 class="box__head" id="h-contact">お問い合わせ</h2>
       <div class="box__body">
         <p>執筆・記事制作、創作、共同制作、アプリやサイト、企画のご相談は、フォームからお気軽にどうぞ。noteメンバーシップ加入者向けの「<a class="ext" href="https://note.com/yoshiokayutaka/n/nc51fdd4ce52d" target="_blank" rel="noopener noreferrer">わいさぽ</a>」は準備中（2028年度以降に開始予定）です。内容を拝見し、お引き受けできるものにはご返信いたします。</p>
-        <p><a class="ext" href="https://docs.google.com/forms/d/e/1FAIpQLSeaBNKQCavRffRIuYMr4G78d8dWgp1r07ret-Ar78SI8E76ow/viewform" target="_blank" rel="noopener noreferrer">お問い合わせフォーム（Googleフォーム）</a></p>
-        <p class="note-small">※お問い合わせにはGoogleフォームを使用します。入力内容（メールアドレス・お名前またはニックネーム・お問い合わせ内容など）は運営者が受け取り、お問い合わせやご依頼への対応にのみ利用します。内容によっては、担当する共同運営者・共同開発者と共有する場合があります。パスワードなどの認証情報や機密情報、口座番号は入力しないでください。当サイトはCookieやアクセス解析を使用していません（表示の切り替えと訪問回数だけを、お使いの端末内に保存します）。</p>
+        <p class="linkrow"><a class="ext" href="https://docs.google.com/forms/d/e/1FAIpQLSeaBNKQCavRffRIuYMr4G78d8dWgp1r07ret-Ar78SI8E76ow/viewform" target="_blank" rel="noopener noreferrer">お問い合わせフォーム（Googleフォーム）</a></p>
+        <p class="note-small">※お問い合わせにはGoogleフォームを使用します。入力内容（メールアドレス・お名前またはニックネーム・お問い合わせ内容など）は運営者が受け取り、お問い合わせやご依頼への対応にのみ利用します。内容によっては、担当する共同運営者・共同開発者と共有する場合があります。パスワードなどの認証情報や機密情報、口座番号は入力しないでください。当サイトはCookieやアクセス解析を使用していません（表示の切り替え、訪問回数、読み込み画面を出した日だけを、お使いの端末内に保存します）。</p>
       </div>
     </section>
 
@@ -152,7 +212,7 @@
       <span class="badge">LINK <b>FREE</b></span>
       <span class="badge">800×600</span>
     </div>
-    <p>Copyright © 2023 Yutaka Yoshioka All Rights Reserved<a class="hidden-door" href="basement.html" aria-label="地下室">.</a></p>
+    <p>Copyright © 2023 Yutaka Yoshioka All Rights Reserved<a class="hidden-door" href="basement.html" rel="nofollow" aria-label="地下室">.</a></p>
   </footer>
 
 </div>

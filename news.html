@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; manifest-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; manifest-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>更新履歴｜吉岡有隆の公式サイト | Yoshioka Yutaka</title>
 <link rel="canonical" href="https://gilvane6174.github.io/news.html">
@@ -24,24 +24,32 @@
 <meta name="twitter:image" content="https://gilvane6174.github.io/ogp.png?v=2">
 <meta name="twitter:image:alt" content="Yoshioka Yutaka｜吉岡有隆の個人サイト">
 <meta property="og:image:type" content="image/png">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="吉岡有隆">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/retro.css">
 <script src="js/common.js"></script>
 <script src="data/news.js" defer></script>
 <script src="js/retro.js" defer></script>
+<script src="js/nav.js" defer></script>
 </head>
 <body class="retro" data-loading>
 <a class="skip" href="#main">本文へ</a>
 <div class="wrap">
 
   <header class="site-head">
+    <button class="retro-toggle nav-toggle" type="button" aria-controls="r-menu" aria-expanded="false" aria-label="メニューを開く" hidden><span class="retro-toggle__bar" aria-hidden="true"></span><span class="retro-toggle__txt" aria-hidden="true">MENU</span></button>
     <p class="site-title">Yoshioka Yutaka</p>
     <p class="site-sub">Writing / Creative Works / Development</p>
   </header>
 
   <nav aria-label="メインメニュー">
-    <ul class="menu">
+    <ul class="menu" id="r-menu">
       <li><a href="index.html">HOME</a></li>
       <li><a href="about.html">ABOUT</a></li>
       <li><a href="novel.html">NOVEL / ARTICLE</a></li>
@@ -73,7 +81,7 @@
       <span class="badge">LINK <b>FREE</b></span>
       <span class="badge">800×600</span>
     </div>
-    <p>Copyright © 2023 Yutaka Yoshioka All Rights Reserved<a class="hidden-door" href="basement.html" aria-label="地下室">.</a></p>
+    <p>Copyright © 2023 Yutaka Yoshioka All Rights Reserved<a class="hidden-door" href="basement.html" rel="nofollow" aria-label="地下室">.</a></p>
   </footer>
 
 </div>

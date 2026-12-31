@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; manifest-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; manifest-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ABOUT｜吉岡有隆のプロフィール・経歴 | Yoshioka Yutaka</title>
 <link rel="canonical" href="https://gilvane6174.github.io/about.html">
@@ -24,7 +24,13 @@
 <meta name="twitter:image" content="https://gilvane6174.github.io/ogp.png?v=2">
 <meta name="twitter:image:alt" content="Yoshioka Yutaka｜吉岡有隆の個人サイト">
 <meta property="og:image:type" content="image/png">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="吉岡有隆">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://gilvane6174.github.io/about.html", "mainEntity": {"@context": "https://schema.org", "@type": "Person", "name": "吉岡有隆", "alternateName": ["よしおか ゆたか", "Yoshioka Yutaka"], "url": "https://gilvane6174.github.io/", "jobTitle": "小説家・Webライター", "description": "心理サスペンスやミステリーの小説、SEO記事制作、個人開発に取り組む書き手。", "sameAs": ["https://note.com/yoshiokayutaka", "https://x.com/yoshiokayutaka_", "https://www.youtube.com/@yoshiokayutaka", "https://github.com/gilvane6174", "https://yoshiokayutaka.booth.pm/", "https://yoshiokayutaka.hateblo.jp/"]}}</script>
 
 <link rel="stylesheet" href="css/base.css">
@@ -32,18 +38,20 @@
 <script src="js/common.js"></script>
 <script src="data/links.js" defer></script>
 <script src="js/retro.js" defer></script>
+<script src="js/nav.js" defer></script>
 </head>
 <body class="retro">
 <a class="skip" href="#main">本文へ</a>
 <div class="wrap">
 
   <header class="site-head">
+    <button class="retro-toggle nav-toggle" type="button" aria-controls="r-menu" aria-expanded="false" aria-label="メニューを開く" hidden><span class="retro-toggle__bar" aria-hidden="true"></span><span class="retro-toggle__txt" aria-hidden="true">MENU</span></button>
     <p class="site-title">Yoshioka Yutaka</p>
     <p class="site-sub">ABOUT</p>
   </header>
 
   <nav aria-label="メインメニュー">
-    <ul class="menu">
+    <ul class="menu" id="r-menu">
       <li><a href="index.html">HOME</a></li>
       <li><a href="about.html" aria-current="page">ABOUT</a></li>
       <li><a href="novel.html">NOVEL / ARTICLE</a></li>
@@ -58,10 +66,7 @@
     <section class="box" aria-labelledby="h-me">
       <h2 class="box__head" id="h-me">吉岡有隆（Yutaka Yoshioka）</h2>
       <div class="box__body">
-        <p>文章を書き、物語を編み、ときどきアプリやサイトの設計図を引く人です。</p>
-        <p>関心の中心は、心理学、犯罪とサイバー犯罪、IT、そして人間の善意と狂気。その境界線を、ミステリー、サスペンス、クライムノワール、ホラーという形で書いています。</p>
-        <p>今はライターやフリーデザイナー・コーダーとして働きながら、心理学を学び、創作を続け、アプリやツールの企画・開発にも手を伸ばしています。</p>
-        <p>「吉岡有隆」は、夫婦で小説・記事・創作企画などを発表する際にも使用している名義です。アプリ開発やサイト運営など、一部の活動は個人で行っています。</p>
+        <p>文章を書き、物語を編み、ときどきアプリやサイトの設計図を引く人です。関心の中心は、心理学、犯罪とサイバー犯罪、IT、そして人間の善意と狂気。その境界線を、ミステリー、サスペンス、クライムノワール、ホラーという形で書いています。昼は記事とサイトの制作、夜は小説の執筆かアプリの開発をしています。心理学も学んでいます。ボランティアで、介護食に関する活動もしています。「吉岡有隆」は、夫婦で小説・記事・創作企画などを発表する際にも使用している名義です。アプリ開発やサイト運営など、一部の活動は個人で行っています。</p>
       </div>
     </section>
 
@@ -84,9 +89,11 @@
           <dt>デザイン・制作</dt>
           <dd>Webデザイン・コーディング等の実務経験があり、現在も小説の表紙・帯・紹介画像、Webコンテンツなどを制作しています。用途に応じて生成AIを補助的に利用する場合があります。</dd>
           <dt>個人開発</dt>
-          <dd>日常生活やメンタルヘルス、学習、業務効率化などを題材に、アプリやツールの企画・設計を行っています。現在は気分・体調等の記録を支援する「MeteOmo」などを個人で開発中です。一部の設計資料・開発記録はGitHubで公開しています。</dd>
+          <dd>日常生活やメンタルヘルス、学習、業務効率化などを題材に、アプリやツールの企画・設計を行っています。気分・体調などの記録を支援するアプリ「MeteOmo」は、共同開発を終え、いまは機能を広げながら個人で開発を続けています。一部の設計資料・開発記録はGitHubで公開しています。</dd>
           <dt>サイト運営</dt>
-          <dd>「ともしびアトラス」は、感染症・こころと福祉・医療研究の公表情報に、AIやIT・社会システムを脅かすセキュリティ上の脅威、災害や犯罪の情報を重ねて、一つの地球儀に並べた非営利のリンク集です。感染症（WHO）とITセキュリティ（CISA・JPCERT/CC・IPA）、地震（USGS）、防犯・防災などの公的機関の新着の見出しは、1日2回、決まった時刻にプログラムで自動取得しています（生成AIは使っていません）。そのほかの情報は原典を確認したうえで手動で掲載しています。リンクするのは、公式であることを確認できた情報源だけです。福祉の相談先まとめ（困りごと別・都道府県別）や、世界銀行の公開データで国をくらべるページもあります。<br><a class="ext" href="https://gilvane6174.github.io/Tomoshibi-atlas/" target="_blank" rel="noopener noreferrer">ともしびアトラス</a></dd>
+          <dd>「ともしびアトラス」は、世界と日本の公的な情報を、ひとつの地球儀から探せる非営利のサイトです。感染症、こころと福祉、医療研究、防災、防犯、地震、ITセキュリティなど12の分野があります。WHO・CISA・IPA・USGS・気象庁などの新着の見出しは、情報源に合わせて1時間〜1日ごとにプログラムで自動取得しています（この自動取得に生成AIは使っていません）。そのほかの情報は、原典を確認して手動で掲載しています。リンク先は公的機関の公式サイトを基本にし、例外は一件ずつ確認しています。<br>福祉の相談先（困りごと別・都道府県別）、40の国と地域の緊急の番号、天気や地震をまとめた「今日の世界」、国をくらべるページ、英単語・心理学・ITの用語カードのほか、「夜の港」や24の部屋がある創作の展示室「吉岡美術館」も公開しています。福祉や救急のページは、ひらがな表示に切り替えられます。<br><a class="ext" href="https://gilvane6174.github.io/Tomoshibi-atlas/" target="_blank" rel="noopener noreferrer">ともしびアトラス</a>　<a href="work.html#case-atlas">制作の詳細</a></dd>
+          <dt>ツール制作</dt>
+          <dd>「こもれびデスク」は、フリーランス・お店・サロン・教室・創作・福祉・くらし向けの無料の記録ツールです。用途別に12の版があり、ダウンロードしたHTMLファイル1つで動きます。登録・広告・外部への自動送信はありません。シフト案の作成、請求や帳簿、在庫、体調の記録などに使えます。<br><a class="ext" href="https://gilvane6174.github.io/komorebi-desk/" target="_blank" rel="noopener noreferrer">こもれびデスク</a>　<a href="work.html#case-komorebi">制作の詳細</a></dd>
           <dt>その他の活動</dt>
           <dd>夫婦で共同運営している小さな活動として「わいさぽ〜わいがちょっとサポート〜」があります。noteメンバーシップと連動して、加入者の方の記事制作・画像・資料・調査などを会費の範囲内でお手伝いする実務支援サービスです。現在準備中で、2028年度以降の開始を予定しています。詳しくは「<a class="ext" href="https://note.com/yoshiokayutaka/n/nc51fdd4ce52d" target="_blank" rel="noopener noreferrer">わいさぽのご案内（note）</a>」へ。</dd>
         </dl>
@@ -96,7 +103,7 @@
     <section class="box" aria-labelledby="h-career">
       <h2 class="box__head" id="h-career">経歴・スキル</h2>
       <div class="box__body">
-        <p>元DMM.comのデザイナーで、Webデザイン、Webコーディング、PCインストラクション、セキュリティ関連等の業務を経験しました。福祉職として働きながらも、在宅でライティング・記事制作を中心に、Webデザイン・コーディングや監修にも携わっています。</p>
+        <p>元DMM.comのデザイナーで、Webデザイン、Webコーディング、PCインストラクション、セキュリティ関連等の業務を経験しました。今は在宅で、ライティング・記事制作を中心に、Webデザイン・コーディングや監修にも携わっています。</p>
         <dl class="skills">
           <dt>執筆・編集</dt><dd>Web記事／SEO記事／競合調査／キーワード選定／構成作成／校正・リライト／監修</dd>
           <dt>Web・デザイン</dt><dd>Webデザイン／コーディング／ワイヤーフレーム作成／デザインカンプ・モックアップ作成／画像制作／写真加工／監修</dd>
@@ -118,38 +125,36 @@
     <section class="box" aria-labelledby="h-ai">
       <h2 class="box__head" id="h-ai">AIの利用について</h2>
       <div class="box__body">
-        <p>執筆・デザイン・学習・個人開発等において、用途に応じて生成AIを補助的に利用しています。</p>
-        <p>長編小説は基本的に本人が構想・執筆・校正しています。一方、一部の記事・短編・エッセイ・画像等では、アイデア整理、文章校正、表現案の検討、画像制作などにAIを利用する場合があります。</p>
-        <p>AIを利用したコンテンツについては、必要に応じて各掲載ページでその旨を記載します。</p>
-        <p>AIは創作物を一括生成するためではなく、主に思考整理、比較検討、校正、学習、制作補助のための道具として利用しています。</p>
-        <p>当サイトの紹介文や作品キャッチコピーの一部も、AIが作成した案を本人が確認・修正して掲載しています。</p>
+        <p>執筆・デザイン・学習・個人開発等において、用途に応じて生成AIを補助的に利用しています。長編小説は基本的に本人が構想・執筆・校正しています。一方、一部の記事・短編・エッセイ・画像等では、アイデア整理、文章校正、表現案の検討、画像制作などにAIを利用する場合があります。AIを利用したコンテンツについては、必要に応じて各掲載ページでその旨を記載します。AIは創作物を一括生成するためではなく、主に思考整理、比較検討、校正、学習、制作補助のための道具として利用しています。当サイトの紹介文や作品キャッチコピーの一部も、AIが作成した案を本人が確認・修正して掲載しています。</p>
       </div>
     </section>
 
     <section class="box" aria-labelledby="h-copy">
       <h2 class="box__head" id="h-copy">著作権・利用について</h2>
       <div class="box__body">
-        <p>当サイトおよびリンク先に掲載している文章・小説・画像・デザイン・資料等の著作権は、特別な記載がある場合を除き、各制作者・権利者に帰属します。</p>
-        <p>法令上認められる引用等を除き、無断転載・複製・再配布・改変・販売・自作発言等はご遠慮ください。</p>
-        <p>作品・記事等の紹介や利用をご希望の場合は、お問い合わせフォームよりご連絡ください。</p>
-        <p>また、当サイト掲載物を生成AI・機械学習等の学習用データとして無断で収集・利用することはご遠慮ください。</p>
+        <p>当サイトおよびリンク先に掲載している文章・小説・画像・デザイン・資料等の著作権は、特別な記載がある場合を除き、各制作者・権利者に帰属します。法令上認められる引用等を除き、無断転載・複製・再配布・改変・販売・自作発言等はご遠慮ください。作品・記事等の紹介や利用をご希望の場合は、お問い合わせフォームよりご連絡ください。なお、検索エンジンやAIによるページの読み取りは制限していません。</p>
       </div>
     </section>
 
     <section class="box" aria-labelledby="h-site">
       <h2 class="box__head" id="h-site">このサイトについて</h2>
       <div class="box__body">
-        <p>当サイトはCookieやアクセス解析を使用していません（サイトを配信しているGitHubが、通常のアクセス記録を取得する場合があります）。アクセスカウンター・管理人ステータス・更新表示は演出であり、実際の数値や在席状況ではありません。</p>
-        <p>カウンター演出のため、閲覧回数をお使いのブラウザ内（localStorage）にのみ保存します。外部へは送信しません。</p>
+        <p>当サイトはCookieやアクセス解析を使用していません（サイトを配信しているGitHubが、通常のアクセス記録を取得する場合があります）。アクセスカウンター・管理人ステータス・更新表示は演出であり、実際の数値や在席状況ではありません。ブラウザの中に保存するのは、訪問回数、読み込み画面を出した日、ライト／ダークの選択だけです。</p>
+      </div>
+    </section>
+
+    <section class="box" aria-labelledby="h-notice">
+      <h2 class="box__head" id="h-notice">免責事項</h2>
+      <div class="box__body">
+        <p>掲載内容は、公開または更新した時点のものです。正確な情報の掲載に努めていますが、内容の正確性や完全性を保証するものではありません。当サイトやリンク先のご利用によって生じた損害については、法令上責任を負う場合を除き、責任を負いかねます。リンク先の内容は、各サイトの運営者へご確認ください。</p>
       </div>
     </section>
 
     <section class="box" aria-labelledby="h-contact">
       <h2 class="box__head" id="h-contact">お問い合わせ</h2>
       <div class="box__body">
-        <p>執筆、制作、作品、開発等に関するお問い合わせは、<a class="ext" href="https://docs.google.com/forms/d/e/1FAIpQLSeaBNKQCavRffRIuYMr4G78d8dWgp1r07ret-Ar78SI8E76ow/viewform" target="_blank" rel="noopener noreferrer">お問い合わせフォーム</a>よりお願いいたします。</p>
-        <p>内容によっては返信できない場合があります。</p>
-        <p class="note-small">※お問い合わせにはGoogleフォームを使用します。入力内容（メールアドレス・お名前またはニックネーム・お問い合わせ内容など）は運営者が受け取り、お問い合わせやご依頼への対応にのみ利用します。内容によっては、担当する共同運営者・共同開発者と共有する場合があります。パスワードなどの認証情報や機密情報、口座番号は入力しないでください。当サイトはCookieやアクセス解析を使用していません（表示の切り替えと訪問回数だけを、お使いの端末内に保存します）。</p>
+        <p>執筆、制作、作品、開発等に関するお問い合わせは、<a class="ext" href="https://docs.google.com/forms/d/e/1FAIpQLSeaBNKQCavRffRIuYMr4G78d8dWgp1r07ret-Ar78SI8E76ow/viewform" target="_blank" rel="noopener noreferrer">お問い合わせフォーム</a>よりお願いいたします。内容によっては返信できない場合があります。</p>
+        <p class="note-small">※お問い合わせにはGoogleフォームを使用します。入力内容（メールアドレス・お名前またはニックネーム・お問い合わせ内容など）は運営者が受け取り、お問い合わせやご依頼への対応にのみ利用します。内容によっては、担当する共同運営者・共同開発者と共有する場合があります。パスワードなどの認証情報や機密情報、口座番号は入力しないでください。当サイトはCookieやアクセス解析を使用していません（表示の切り替え、訪問回数、読み込み画面を出した日だけを、お使いの端末内に保存します）。</p>
       </div>
     </section>
 

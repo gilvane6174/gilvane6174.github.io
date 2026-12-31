@@ -7,7 +7,7 @@
  *   - 新しく開いたときはダーク表示（同じタブの中では選んだ表示を引き継ぐ）
  *   - 切り替えた表示は、そのタブを開いている間だけ覚える（sessionStorage）。閉じると忘れる
  *   - [data-theme-switch] の場所に「ライト」「ダーク」の2つのボタンを作る
- *   - <html data-theme-float> のページには、右下に浮いた切替ボタンも作る（スマホでは CSS で隠す）
+ *   - <html data-theme-float> のページには、右下に浮いた切替ボタンも作る（狭い画面では CSS で隠す）
  *   - <html data-theme-fixed="dark"> のページ（地下室・改造中）は固定で、ボタンを作らない
  *   - <head> の中で読み込むので、表示前に色が決まり、ちらつかない
  *   - 印刷するときは、一時的にライト表示にして閉じた項目も開く
@@ -136,4 +136,19 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup);
   else setup();
+})();
+
+// 紹介動画：閉じたら止める。ほかの動画を再生したら、先の動画を止める
+(function () {
+  "use strict";
+  document.addEventListener("toggle", function (e) {
+    var d = e.target;
+    if (!d.classList || !d.classList.contains("movie") || d.open) return;
+    var v = d.querySelector("video");
+    if (v) v.pause();
+  }, true);
+  document.addEventListener("play", function (e) {
+    var all = document.querySelectorAll("video");
+    for (var i = 0; i < all.length; i++) if (all[i] !== e.target) all[i].pause();
+  }, true);
 })();

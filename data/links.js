@@ -29,7 +29,7 @@ window.YY_LINKS = [
     items: [
       { name: "note", url: "https://note.com/yoshiokayutaka" },
       { name: "noteメンバーシップ", url: "https://note.com/yoshiokayutaka/membership" },
-      { name: "Kindle", url: "https://www.amazon.co.jp/dp/B0FTSFD9T6" },
+      { name: "Kindle（Guardians）", url: "https://www.amazon.co.jp/dp/B0FTSFD9T6" },
       { name: "BOOTH", url: "https://yoshiokayutaka.booth.pm/" },
       { name: "はてなブログ", url: "https://yoshiokayutaka.hateblo.jp/" }
     ]
@@ -38,7 +38,8 @@ window.YY_LINKS = [
     group: "開発・制作",
     items: [
       { name: "GitHub", url: "https://github.com/gilvane6174" },
-      { name: "ともしびアトラス", url: "https://gilvane6174.github.io/Tomoshibi-atlas/" }
+      { name: "ともしびアトラス", url: "https://gilvane6174.github.io/Tomoshibi-atlas/" },
+      { name: "こもれびデスク", url: "https://gilvane6174.github.io/komorebi-desk/" }
     ]
   },
   {
