@@ -184,6 +184,27 @@ a.ext::after { content: " ↗"; font-size: .85em; }
 .theme-switch__btn[aria-pressed="true"] { color: var(--yellow); border-color: var(--yellow); border-style: inset; }
 .theme-switch__btn:focus-visible { outline: 2px dashed var(--yellow); outline-offset: 2px; }
 
+/* ---------- 写真と紹介動画を大きく開く画面（js/viewer.js が作る） ---------- */
+.has-viewer { overflow: hidden; }
+.viewer {
+  width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+  background: rgba(0, 0, 0, .92); color: #e6e6ea;
+}
+.viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.viewer::backdrop { background: #000; }
+.viewer__stage { display: flex; align-items: center; justify-content: center; min-height: 0; padding: 64px 12px 8px; }
+.viewer__stage > * { display: block; width: auto; height: auto; max-width: min(100%, 1280px); max-height: 100%; margin: 0; border: 1px solid #555; }
+.viewer__stage > video { width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.viewer__stage > img { cursor: zoom-out; }
+.viewer__caption { margin: 0; padding: 4px 12px max(16px, env(safe-area-inset-bottom)); text-align: center; font-size: 13px; }
+.viewer__close {
+  position: absolute; z-index: 1; top: max(10px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); width: 46px; height: 46px; padding: 0;
+  font: 28px/1 sans-serif; cursor: pointer; background: #1a1a20; color: #fff; border: 2px solid #ccc; border-radius: 50%;
+}
+.viewer__close:hover, .viewer__close:focus-visible { background: #fff; color: #000; outline: none; }
+@media (max-height: 500px) { .viewer__stage { padding: 8px 68px 4px; } .viewer__caption { padding-bottom: 6px; } }
+@media print { .viewer { display: none !important; } }
+
 /* ---------- 文字の折り返し ---------- */
-p, li, dd, figcaption { line-break: strict; overflow-wrap: anywhere; text-wrap: pretty; }
-h1, h2, h3, h4, summary, button, dt { text-wrap: balance; word-break: auto-phrase; }
+/* text-wrap: pretty / balance は使わない。Safari では日本語の行が途中で切れて、右側に余白が出る */
+p, li, dd, td, figcaption { line-break: strict; overflow-wrap: anywhere; }

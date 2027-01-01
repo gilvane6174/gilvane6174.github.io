@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; manifest-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; manifest-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="google-site-verification" content="j2WXkCoWuqkwhqQ7WdhOnaivfxs6XOSo2PxVRGI36sI">
 <title>吉岡有隆｜Yoshioka Yutaka</title>
 <link rel="canonical" href="https://gilvane6174.github.io/">
 <meta name="description" content="吉岡有隆（よしおか ゆたか）の公式サイト。小説家・Webライターとして、心理サスペンスやミステリーの小説、SEO記事制作、個人開発（ともしびアトラス・こもれびデスク）の情報をまとめています。">
@@ -41,6 +42,7 @@
 <script src="data/picks.js" defer></script>
 <script src="js/retro.js" defer></script>
 <script src="js/nav.js" defer></script>
+<script src="js/viewer.js" defer></script>
 <script src="js/toys.js" defer></script>
 </head>
 <body class="retro" data-loading>
@@ -48,21 +50,21 @@
 <div class="wrap">
 
   <header class="site-head">
-    <button class="retro-toggle nav-toggle" type="button" aria-controls="r-menu" aria-expanded="false" aria-label="メニューを開く" hidden><span class="retro-toggle__bar" aria-hidden="true"></span><span class="retro-toggle__txt" aria-hidden="true">MENU</span></button>
     <p class="site-title">Yoshioka Yutaka</p>
     <p class="site-sub">Writing / Creative Works / Development</p>
     <div class="ticker" aria-hidden="true"><span>ようこそ吉岡有隆のホームページへ！ ★ 当サイトはリンクフリーです ★ 無断転載はご遠慮ください ★ キリ番を踏んだ方は……特に何もしなくて大丈夫です ★ Since 2023.09.21</span></div>
   </header>
 
-  <nav aria-label="メインメニュー">
+  <nav class="site-nav" aria-label="メインメニュー">
+    <div class="nav-bar"><span class="nav-bar__here" aria-hidden="true">HOME</span><button class="retro-toggle nav-toggle" type="button" aria-controls="r-menu" aria-expanded="false" aria-label="メニューを開く" hidden><span class="retro-toggle__bar" aria-hidden="true"></span><span class="retro-toggle__txt" aria-hidden="true">MENU</span></button></div>
     <ul class="menu" id="r-menu">
       <li><a href="index.html" aria-current="page">HOME</a></li>
       <li><a href="about.html">ABOUT</a></li>
       <li><a href="novel.html">NOVEL / ARTICLE</a></li>
       <li><a class="menu--work" href="work.html">ご依頼の方へ</a></li>
     </ul>
-    <div class="theme-switch" data-theme-switch hidden role="group" aria-label="表示の切り替え"></div>
   </nav>
+  <div class="theme-switch" data-theme-switch hidden role="group" aria-label="表示の切り替え"></div>
 
   <main id="main">
     <h1 class="sr-only">吉岡有隆（Yoshioka Yutaka）の個人サイト</h1>
@@ -134,7 +136,7 @@
           <figure><a href="media/atlas-2.jpg"><img src="media/atlas-2.jpg" width="960" height="540" loading="lazy" alt="「今日の世界」の画面"></a><figcaption>天気や暦の「今日の世界」</figcaption></figure>
           <figure><a href="media/atlas-3.jpg"><img src="media/atlas-3.jpg" width="960" height="540" loading="lazy" alt="「夜の港」の画面"></a><figcaption>眠れない夜のための「夜の港」</figcaption></figure>
           <figure><a href="media/atlas-4.jpg"><img src="media/atlas-4.jpg" width="960" height="540" loading="lazy" alt="暖炉と雪の窓辺を描いた展示の画面"></a><figcaption>吉岡美術館「雪の保管部屋」</figcaption></figure>
-          <figure><a href="media/atlas-5.jpg"><img src="media/atlas-5.jpg" width="960" height="540" loading="lazy" alt="雨の夜の駅を描いた展示の画面"></a><figcaption>吉岡美術館「誰もいない駅」</figcaption></figure>
+          <figure><a href="media/atlas-5.jpg"><img src="media/atlas-5.jpg" width="960" height="540" loading="lazy" alt="光の粒で描いた大きなくじらが泳ぐ展示の画面"></a><figcaption>吉岡美術館「深呼吸の間」</figcaption></figure>
           <figure><a href="media/atlas-6.jpg"><img src="media/atlas-6.jpg" width="960" height="540" loading="lazy" alt="ひらがな表示にした救急のページの画面"></a><figcaption>ひらがな表示の救急ページ</figcaption></figure>
         </div>
         <details class="movie">

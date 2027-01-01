@@ -133,7 +133,7 @@
     saver = cv;
   }
 
-  // 紹介動画の再生中は出さない
+  // 紹介動画の再生中と、写真を大きく開いている間は出さない
   function playing() {
     return Array.prototype.some.call(document.querySelectorAll("video"), function (v) { return !v.paused && !v.ended; });
   }
@@ -142,7 +142,7 @@
     window.clearTimeout(idleTimer);
     if (reduce || saver) return;
     idleTimer = window.setTimeout(function () {
-      if (document.hidden || playing()) { poke(); return; }
+      if (document.hidden || playing() || document.querySelector("dialog[open]")) { poke(); return; }
       startSaver();
     }, IDLE_MS);
   }

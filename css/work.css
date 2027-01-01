@@ -99,6 +99,8 @@ body.work {
 /* ---- 最初の画面 ---- */
 .w-hero { padding: clamp(28px, 5vw, 52px) 0 clamp(22px, 3.5vw, 36px); }
 .w-hero h1 { margin: 0 0 12px; font-size: clamp(25px, 5.4vw, 54px); font-weight: 600; line-height: 1.35; letter-spacing: .04em; color: var(--w-strong); text-shadow: var(--w-shadow-big); }
+.w-hero h1 span { display: inline-block; }
+.work main :is(p, dd, .w-points li) { text-align: justify; }
 .w-hero p { margin: 0; color: var(--w-hero-p); text-shadow: var(--w-shadow); }
 .w-hero .w-kicker { margin-bottom: 8px; color: var(--w-sub); font-size: 12px; letter-spacing: .4em; }
 .w-hero .w-ctas { margin-top: 18px; }

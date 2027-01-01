@@ -33,8 +33,10 @@ main.wrap { max-width: 520px; }
 @media (prefers-reduced-motion: reduce) { .ticker { white-space: normal; } .ticker span { padding-left: 0; animation: none !important; } }
 @keyframes ticker { to { transform: translateX(-100%); } }
 
-/* ---- メニュー ---- */
-.menu { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; list-style: none; margin: 12px 0 10px; padding: 0; }
+/* ---- メニュー（下へ送っても、画面の上に残る） ---- */
+html { scroll-padding-top: 68px; }
+.site-nav { position: sticky; top: 0; z-index: 20; margin: 6px 0 4px; padding: 6px 0; background: var(--bg); }
+.menu { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; list-style: none; margin: 0; padding: 0; }
 .menu a {
   display: flex; align-items: center; justify-content: center; min-height: 42px; padding: 4px 6px;
   background: var(--menu-bg); border: 2px outset var(--menu-border); color: var(--menu-text);
@@ -44,27 +46,26 @@ main.wrap { max-width: 520px; }
 .menu a[aria-current="page"] { color: var(--yellow); border-color: var(--yellow); }
 .menu a.menu--work { color: var(--accent); border-color: var(--accent); }
 
-/* ---- 右上のメニューボタン（狭い画面だけ。JavaScript が動かないときは、ふつうのメニューのまま） ---- */
-.retro-toggle { display: none; }
+/* ---- 狭い画面：いまのページの名前と MENU の帯（JavaScript が動かないときは、ふつうのメニューのまま） ---- */
+.nav-bar { display: none; }
 @media (max-width: 1023px) {
-  .has-navtoggle .site-head { position: relative; }
-  .has-navtoggle .retro-toggle {
-    position: absolute; top: 6px; right: 6px; display: grid; justify-items: center; align-content: center; gap: 3px;
-    width: 46px; height: 44px; padding: 0; background: var(--menu-bg); color: var(--menu-text);
-    border: 2px outset var(--menu-border); border-radius: 0; cursor: pointer;
-  }
+  .has-navtoggle .site-nav { padding: 4px 0; }
+  .has-navtoggle .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 0 0 12px; background: var(--bg2); border: 1px solid var(--line); }
+  .nav-bar__here { font-size: 13px; font-weight: bold; letter-spacing: .06em; color: var(--yellow); }
+  .nav-bar__here::before { content: "■"; margin-right: 8px; font-size: 10px; color: var(--accent); }
+  .retro-toggle { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; background: var(--menu-bg); color: var(--menu-text); border: 2px outset var(--menu-border); border-radius: 0; cursor: pointer; }
   .retro-toggle:active, .retro-toggle[aria-expanded="true"] { border-style: inset; color: var(--yellow); }
-  .retro-toggle__bar { width: 22px; height: 14px; border-top: 3px solid currentColor; border-bottom: 3px solid currentColor; background: linear-gradient(currentColor, currentColor) center / 100% 3px no-repeat; }
-  .retro-toggle__txt { font: bold 10px/1 "Courier New", monospace; letter-spacing: .04em; }
+  .retro-toggle:focus-visible { outline: 2px dashed var(--yellow); outline-offset: 2px; }
+  .retro-toggle__bar { width: 20px; height: 14px; border-top: 2px solid currentColor; border-bottom: 2px solid currentColor; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat; }
+  .retro-toggle__txt { font: bold 12px/1 "Courier New", monospace; letter-spacing: .06em; }
   .has-navtoggle .menu { display: none; }
-  .has-navtoggle .menu.is-open { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin: 6px 0 10px; border: 3px double var(--line); background: var(--panel); }
+  .has-navtoggle .menu.is-open {
+    display: block; position: absolute; top: 100%; left: 0; right: 0; max-height: calc(100vh - 60px); max-height: calc(100dvh - 60px); overflow-y: auto;
+    border: 3px double var(--line); background: var(--panel); box-shadow: 0 8px 18px rgba(0, 0, 0, .4);
+  }
   .has-navtoggle .menu.is-open a { justify-content: flex-start; min-height: 46px; padding: 6px 14px; background: none; border: 0; border-bottom: 1px dashed var(--line); text-align: left; font-size: 15px; }
   .has-navtoggle .menu.is-open li:last-child a { border-bottom: 0; }
   .has-navtoggle .menu.is-open a::before { content: "■"; margin-right: 10px; font-size: 10px; }
-  .has-navtoggle .site-head + nav { margin-top: 8px; }
-}
-@media (max-width: 380px) {
-  .has-navtoggle .site-title, .has-navtoggle .site-sub { padding-right: 46px; }
 }
 
 /* ---- 箱 ---- */
@@ -77,6 +78,8 @@ main.wrap { max-width: 520px; }
 .box__body { padding: 11px 14px; }
 .box__body p { margin: 0 0 .55em; }
 .box__body > :last-child { margin-bottom: 0; }
+/* 長い文は、右端をそろえる */
+.box:not(.counter) .box__body :is(p, dd):not(.log-more), .log .body { text-align: justify; }
 /* 段落の間に薄い線を入れる（はじめに） */
 .box--lines .box__body p { margin: 0; padding: 8px 0; border-top: 1px dashed var(--line); }
 .box--lines .box__body p:first-child { padding-top: 0; border-top: 0; }
@@ -186,14 +189,15 @@ body.basement { background: #000; }
   .wrap { padding: 10px; }
   .site-head { padding: 8px 8px 7px; }
   .ticker { margin-top: 6px; }
-  .menu { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 8px 0; }
+  .menu { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   .box { margin-bottom: 9px; }
   .box__head { padding: 3px 10px; }
   .box__body { padding: 9px 11px; }
+  .log time { display: block; line-height: 1.5; }
   #link-groups { grid-template-columns: minmax(0, 1fr); }
   #link-groups p { padding-bottom: 0; }
   #link-groups > :nth-child(2), #link-groups ul { padding-top: 0; border-top: 0; }
 }
 
 /* ---- 印刷：操作のための部品と飾りを出さない ---- */
-@media print { .retro-toggle, .menu, .counter, .construction, .badges { display: none !important; } }
+@media print { .site-nav, .counter, .construction, .badges { display: none !important; } }
