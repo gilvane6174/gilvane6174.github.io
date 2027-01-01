@@ -1,0 +1,12 @@
+# 秘密の情報と、手元だけのファイルを、まちがえて入れないため
+.env
+.env.*
+*.pem
+*.key
+*.token
+*.log
+*.zip
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini

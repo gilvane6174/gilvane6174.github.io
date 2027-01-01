@@ -1,0 +1,41 @@
+# 見回り（patrol）が60日で止まらないように、月に2回、「有効のまま」とGitHubに伝える。
+# GitHub は、公開リポジトリに60日間動きが無いと、定期実行を自動で止める。
+#
+# 安全のための約束
+#   - 権限は actions: write の1つだけ。ファイルを読む権限も、書き換える権限も持たない。この権限を持つのは、このファイルだけ
+#   - リポジトリの中身を取り出さない。外の部品（uses）を使わない。動かすのは下の決まった命令だけ
+#   - 秘密の情報は使わない。GitHub がその回だけ発行する鍵を使う
+#   - 人が手で止めたものは、そのままにする（緊急停止を打ち消さない）
+name: keepalive
+on:
+  schedule:
+    - cron: '33 2 5,19 * *' # 毎月5日と19日の 11:33（日本時間）
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: keepalive
+  cancel-in-progress: false
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: 動いているものと、60日で止められたものだけを有効にする
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          again() { "$@" || { sleep 20; "$@"; }; }
+          for f in patrol.yml keepalive.yml; do
+            state=$(again gh api "repos/$REPO/actions/workflows/$f" --jq .state)
+            case "$state" in
+              active|disabled_inactivity)
+                again gh api -X PUT "repos/$REPO/actions/workflows/$f/enable"
+                echo "$f：有効のまま" ;;
+              *)
+                echo "$f：人が止めたものなので、触らない" ;;
+            esac
+          done

@@ -1,0 +1,22 @@
+# 公開中のサイトの見回り（1日1回）。読むだけで、リポジトリにもサイトにも書き込まない。
+# main と違うときだけ失敗になり、GitHub から知らせが届く
+name: patrol
+on:
+  schedule:
+    - cron: '8 22 * * *' # 毎日 7:08（日本時間）
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: patrol
+  cancel-in-progress: false
+jobs:
+  patrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: node .github/scripts/patrol.mjs

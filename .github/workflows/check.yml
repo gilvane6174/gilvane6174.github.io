@@ -1,0 +1,42 @@
+# 変更のたびに、入ってはいけないものが無いかを調べる（読むだけ。外の部品は GitHub 公式の checkout だけ）
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: node .github/scripts/guard.mjs
+      - run: node .github/scripts/guard.test.mjs
+  # プルリクエストのとき：取り込む先（main）にある検査で、変更後の中身を調べる。
+  # 変更する側で検査を書き換えても、ここでは効かない。変更後のプログラムは動かさない
+  pr-guard:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: change
+      - name: main の検査で、変更後の中身を調べる
+        run: |
+          if [ -f base/.github/scripts/guard.mjs ]; then node base/.github/scripts/guard.mjs --pr base change
+          else echo "main にまだ検査が無い（はじめて入れる回）。check の検査だけで見る"; fi

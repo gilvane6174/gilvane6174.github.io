@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; manifest-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; manifest-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>更新履歴｜吉岡有隆の公式サイト | Yoshioka Yutaka</title>
 <link rel="canonical" href="https://gilvane6174.github.io/news.html">
@@ -43,20 +43,20 @@
 <div class="wrap">
 
   <header class="site-head">
-    <button class="retro-toggle nav-toggle" type="button" aria-controls="r-menu" aria-expanded="false" aria-label="メニューを開く" hidden><span class="retro-toggle__bar" aria-hidden="true"></span><span class="retro-toggle__txt" aria-hidden="true">MENU</span></button>
     <p class="site-title">Yoshioka Yutaka</p>
     <p class="site-sub">Writing / Creative Works / Development</p>
   </header>
 
-  <nav aria-label="メインメニュー">
+  <nav class="site-nav" aria-label="メインメニュー">
+    <div class="nav-bar"><span class="nav-bar__here" aria-hidden="true">更新履歴</span><button class="retro-toggle nav-toggle" type="button" aria-controls="r-menu" aria-expanded="false" aria-label="メニューを開く" hidden><span class="retro-toggle__bar" aria-hidden="true"></span><span class="retro-toggle__txt" aria-hidden="true">MENU</span></button></div>
     <ul class="menu" id="r-menu">
       <li><a href="index.html">HOME</a></li>
       <li><a href="about.html">ABOUT</a></li>
       <li><a href="novel.html">NOVEL / ARTICLE</a></li>
       <li><a class="menu--work" href="work.html">ご依頼の方へ</a></li>
     </ul>
-    <div class="theme-switch" data-theme-switch hidden role="group" aria-label="表示の切り替え"></div>
   </nav>
+  <div class="theme-switch" data-theme-switch hidden role="group" aria-label="表示の切り替え"></div>
 
   <main id="main">
     <h1 class="sr-only">更新履歴</h1>
