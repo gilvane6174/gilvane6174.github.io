@@ -327,7 +327,6 @@
       "（追記：キリ番を踏んだ人、ありがとう）",
       "（追記：管理人はたぶん寝ています）",
       "（追記：カウンターがまた勝手に回っています）",
-      "（追記：この追記は毎日こっそり入れ替わります）",
       "（追記：今日も工事中です）"
     ];
     for (var i = 0; i < items.length; i++) {
@@ -344,14 +343,14 @@
         upd.classList.add("is-weird");
         var mark = document.createElement("span");
         mark.className = "upd__mark";
-        mark.textContent = "※サイトの演出です（実際の更新ではありません）";
+        mark.textContent = "※サイトの演出です";
         upd.appendChild(mark);
       }
       var w = whispers[Math.floor(rnd() * whispers.length)];
       if (body && w) {
         var add = document.createElement("span");
         add.className = "note-small";
-        add.textContent = " " + w;
+        add.textContent = (body.textContent ? " " : "") + w;
         body.appendChild(add);
       }
     }

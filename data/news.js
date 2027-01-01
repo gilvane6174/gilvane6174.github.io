@@ -54,7 +54,7 @@ window.YY_NEWS = [
   {
     date: "2023-09-21 17:17",
     title: "HPを作成しました。",
-    body: "HPを作成しました。",
+    body: "",
     weird: true
   }
 ];
